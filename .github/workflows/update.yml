@@ -36,11 +36,12 @@ jobs:
 
       - name: Commit jobs.json if it changed
         run: |
-          if [ -n "$(git status --porcelain data/jobs.json data/status.json data/idmap.json)" ]; then
+          if [ -n "$(git status --porcelain data/jobs.json data/status.json data/idmap.json data/jobnums.json)" ]; then
             git config user.name "coop-finder bot"
             git config user.email "actions@users.noreply.github.com"
             git add data/jobs.json data/status.json
             if [ -f data/idmap.json ]; then git add data/idmap.json; fi
+            if [ -f data/jobnums.json ]; then git add data/jobnums.json; fi
             git commit -m "Update jobs"
             git push
           fi
