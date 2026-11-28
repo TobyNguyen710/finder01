@@ -689,6 +689,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
       .exp summary { width: fit-content !important; justify-content: flex-start !important; gap: 10px; }
       .exp summary::after { margin: -4px 0 0 0 !important; }
       .exp details[open] > summary::after { margin: 4px 0 0 0 !important; }
+      .jid { font-size: .8rem; font-weight: 500; letter-spacing: .02em; color: #6b6f76; margin: 0 0 4px; }
       .brand { flex-wrap: nowrap; }
       .brand .usermenu { flex: none; }
       /* ===== END THEME v2 ===== */
@@ -1229,6 +1230,12 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           return t;
         }
         function stateOf(id) { return marks[id] ? marks[id].state : null; }
+        // Short job number shown above each title: bot jobs get a permanent number from data/jobnums.json; manual posts get a P-code.
+        function jobNum(j) {
+          if (j.num) return '#' + j.num;
+          if (String(j.id).indexOf('post-') === 0) { var h = 0, s = String(j.id); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 10000; return 'P' + String(h).padStart(4, '0'); }
+          return '';
+        }
 
         // ---- star ratings: stored in the same shared marks as "rate:<job id>:<stars>" ----
         function ratingOf(id) {
@@ -1635,6 +1642,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           c.setAttribute('data-id', j.id);
           if (j.id === selId) c.classList.add('sel');
           var body = el('div');
+          if (jobNum(j)) body.appendChild(el('div', 'jid', jobNum(j)));
           body.appendChild(el('h3', null, j.title));
           body.appendChild(el('div', 'meta', [j.company, j.location].filter(Boolean).join(' - ')));
           body.appendChild(starsEl(j));
@@ -1677,6 +1685,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           var back = el('button', 'dback', '← Back to the list'); back.type = 'button';
           back.addEventListener('click', function () { $('app').classList.remove('show-detail'); });
           body.appendChild(back);
+          if (jobNum(j)) body.appendChild(el('div', 'jid', jobNum(j)));
           body.appendChild(el('h2', null, j.title));
           body.appendChild(el('div', 'dsub', [j.company, j.location].filter(Boolean).join(' - ')));
           body.appendChild(el('hr'));
