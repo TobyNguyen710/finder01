@@ -1176,7 +1176,9 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           $('q').value = st ? st.q : '';
           curGroup = ng;
         }
-        function usHidden(j) { return stateOf(j.id) !== 'shortlist' && !usShown() && flags(j)[4]; }
+        // Jobs that start before May 2027 (e.g. January 2027) are hidden everywhere, unless someone already marked them.
+        function earlyHidden(j) { return j.fitsMay === false && !stateOf(j.id); }
+        function usHidden(j) { return earlyHidden(j) || (stateOf(j.id) !== 'shortlist' && !usShown() && flags(j)[4]); }
         function byPriority(a, b) {
           var fa = flags(a), fb = flags(b), i;
           for (i = 0; i <= 10; i++) if (fa[i] !== fb[i]) return fa[i] ? -1 : 1;
