@@ -330,6 +330,19 @@ out.sort((a, b) => a.id.localeCompare(b.id));
   out.length = 0;
   out.push(...kept);
 }
+// Permanent job numbers (data/jobnums.json): each job id gets a short number (#1001, #1002, ...) the first time it appears.
+// Numbers are never reused and never cleaned up, so a number always points to the same posting id.
+{
+  let nums = { next: 1001, ids: {} };
+  try { nums = { ...nums, ...JSON.parse(await readFile(new URL('../data/jobnums.json', import.meta.url), 'utf8')) }; }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  let changed = false;
+  for (const j of out) {
+    if (!nums.ids[j.id]) { nums.ids[j.id] = nums.next++; changed = true; }
+    j.num = nums.ids[j.id];
+  }
+  if (changed) await writeFile(new URL('../data/jobnums.json', import.meta.url), JSON.stringify(nums, null, 1) + '\n');
+}
 const jobsText = JSON.stringify(out, null, 2) + '\n';
 let oldText = '';
 try { oldText = await readFile(new URL('../data/jobs.json', import.meta.url), 'utf8'); } catch {}
