@@ -767,6 +767,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
                       <option value="priority">Most stars</option>
                       <option value="best">Best match</option>
                       <option value="new">Newest</option>
+                      <option value="marked">Recently skipped</option>
                       <option value="company">Company</option>
                     </select>
                   </label>
@@ -1192,6 +1193,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
             return rank(a) - rank(b) || (fitScore(b) - fitScore(a)) || (b.score - a.score) || String(b.posted || '').localeCompare(String(a.posted || ''));
           },
           new: function (a, b) { return String(b.posted || '').localeCompare(String(a.posted || '')) || SORTS.best(a, b); },
+          marked: function (a, b) { return ((marks[b.id] && Number(marks[b.id].ts)) || 0) - ((marks[a.id] && Number(marks[a.id].ts)) || 0) || SORTS.best(a, b); },
           company: function (a, b) { return byCompanyRank(a, b) || String(a.company).localeCompare(String(b.company)) || SORTS.best(a, b); },
         };
 
@@ -1766,11 +1768,11 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         }
 
         // Default sort per tab (Review = Best match, Applied = Newest); a sort the person picks is remembered per tab.
-        var TAB_SORT = { review: 'best', applied: 'new' };
+        var TAB_SORT = { review: 'best', applied: 'new', skip: 'marked' };
         var userSort = {};
         var sortTab = null;
         function renderJobs() {
-          if (sortTab !== tab) { sortTab = tab; $('sort').value = userSort[tab] || TAB_SORT[tab] || 'priority'; }
+          if (sortTab !== tab) { sortTab = tab; var onSkip = tab === 'skip'; Array.prototype.forEach.call($('sort').options, function (o) { var off = (o.value === 'marked' && !onSkip) || (o.value === 'new' && onSkip); o.hidden = off; o.disabled = off; }); $('sort').value = userSort[tab] || TAB_SORT[tab] || 'priority'; }
           var q = $('q').value.trim().toLowerCase();
           var on = CRITERIA.map(function (c) { return $(c.id).checked; });
           var prevIndex = -1;
