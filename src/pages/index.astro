@@ -767,7 +767,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
                     <select id="sort" aria-label="Sort by">
                       <option value="priority">Most stars</option>
                       <option value="best">Best match</option>
-                      <option value="new">Newest</option>
+                      <option value="new">Newest (job number)</option>
                       <option value="marked">Recently skipped</option>
                       <option value="company">Company</option>
                     </select>
@@ -1195,7 +1195,8 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           best: function (a, b) {
             return rank(a) - rank(b) || (fitScore(b) - fitScore(a)) || (b.score - a.score) || String(b.posted || '').localeCompare(String(a.posted || ''));
           },
-          new: function (a, b) { return String(b.posted || '').localeCompare(String(a.posted || '')) || SORTS.best(a, b); },
+          // Newest first = highest job number first (numbers are handed out in the order jobs were first found). Manual posts have no number and go on top.
+          new: function (a, b) { return (b.num ? Number(b.num) : 1e9) - (a.num ? Number(a.num) : 1e9) || String(b.posted || '').localeCompare(String(a.posted || '')) || SORTS.best(a, b); },
           marked: function (a, b) { return ((marks[b.id] && Number(marks[b.id].ts)) || 0) - ((marks[a.id] && Number(marks[a.id].ts)) || 0) || SORTS.best(a, b); },
           company: function (a, b) { return byCompanyRank(a, b) || String(a.company).localeCompare(String(b.company)) || SORTS.best(a, b); },
         };
