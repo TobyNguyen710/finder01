@@ -106,6 +106,44 @@ const fetchers = {
     }
     return [...seen.values()];
   },
+
+  // Oracle Recruiting Cloud (HCM) career sites. board = "<host>/<siteNumber>", e.g. "ebfr.fa.us2.oraclecloud.com/CX_3001" (Oceaneering)
+  async oraclehcm(board) {
+    const [host, site] = board.split('/');
+    const base = `https://${host}/hcmRestApi/resources/latest`;
+    const short = host.split('.')[0];
+    const seen = new Map();
+    for (const q of ['co-op', 'coop', 'intern', 'student']) {
+      for (let offset = 0; offset < 150; offset += 50) {
+        const data = await getJson(`${base}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=${site},limit=50,offset=${offset},keyword=%22${encodeURIComponent(q)}%22,sortBy=POSTING_DATES_DESC`);
+        const list = data.items?.[0]?.requisitionList || [];
+        for (const r of list) {
+          if (seen.has(r.Id)) continue;
+          seen.set(r.Id, {
+            id: `oc-${short}-${r.Id}`,
+            title: r.Title,
+            location: r.PrimaryLocation || '',
+            url: `https://${host}/hcmUI/CandidateExperience/en/sites/${site}/job/${r.Id}`,
+            posted: r.PostedDate || null,
+            description: '',
+          });
+        }
+        if (list.length < 50) break;
+      }
+    }
+    // Descriptions need one extra call per job, so only fetch them for early-career titles.
+    for (const [rid, j] of seen) {
+      if (!isEarlyCareer(j.title)) continue;
+      try {
+        const d = await getJson(`${base}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22${rid}%22,siteNumber=${site}`);
+        const x = d.items?.[0] || {};
+        j.description = stripHtml([x.ExternalDescriptionStr, x.ExternalResponsibilitiesStr, x.ExternalQualificationsStr].filter(Boolean).join('\n'));
+      } catch (e) {
+        // keep the job without a description
+      }
+    }
+    return [...seen.values()];
+  },
 };
 
 const watchlist = JSON.parse(await readFile(new URL('../data/watchlist.json', import.meta.url), 'utf8'));
