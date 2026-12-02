@@ -187,9 +187,13 @@
     "region": "Elsewhere",
     "type": "Big company",
     "system": "Own site",
-    "mode": "link",
+    "mode": "auto",
     "url": "https://www.tesla.com/careers/students",
-    "note": "Cell engineering internships in Canada (Ontario, Langley BC area for some roles)."
+    "note": "Internships in Canada (Ontario, Langley BC and others). Feed is pulled automatically from Tesla careers.",
+    "feed": {
+      "type": "tesla",
+      "board": "CA"
+    }
   },
   {
     "name": "SpaceX",
