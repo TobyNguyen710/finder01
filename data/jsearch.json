@@ -37,6 +37,14 @@
     {
       "query": "mechanical engineering co-op Waterloo ON",
       "country": "ca"
+    },
+    {
+      "query": "Tesla engineering internship Canada",
+      "country": "ca"
+    },
+    {
+      "query": "Tesla mechanical engineer intern Ontario",
+      "country": "ca"
     }
   ],
   "countries": [
@@ -46,5 +54,5 @@
   "datePosted": "all",
   "pages": 1,
   "everyDays": 3,
-  "pollNow": "2026-11-25c"
+  "pollNow": "2026-12-02a"
 }
