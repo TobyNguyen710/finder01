@@ -45,6 +45,18 @@
     {
       "query": "Tesla mechanical engineer intern Ontario",
       "country": "ca"
+    },
+    {
+      "query": "Tesla summer 2027 engineering intern Canada",
+      "country": "ca"
+    },
+    {
+      "query": "Tesla cell engineering internship Ontario",
+      "country": "ca"
+    },
+    {
+      "query": "Tesla Langley BC engineering intern",
+      "country": "ca"
     }
   ],
   "countries": [
@@ -54,5 +66,5 @@
   "datePosted": "all",
   "pages": 1,
   "everyDays": 3,
-  "pollNow": "2026-12-02a"
+  "pollNow": "2026-12-02b"
 }
