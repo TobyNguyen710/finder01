@@ -144,46 +144,6 @@ const fetchers = {
     }
     return [...seen.values()];
   },
-
-  // Tesla careers (tesla.com/cua-api). Internship listings for one country.
-  async tesla(country) {
-    // Tesla's careers page loads its whole job list from one public JSON file. board = country code, e.g. "CA".
-    const headers = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', Accept: 'application/json' };
-    const get = async (url) => {
-      const res = await fetch(url, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    };
-    const state = await get('https://www.tesla.com/cua-api/apps/careers/state');
-    // Each listing points at a location id; the geo tree says which country that location is in.
-    const countryOf = {};
-    for (const region of state.geo || []) {
-      for (const s of region.sites || []) {
-        const groups = Array.isArray(s.states) ? s.states.map((st) => st.cities || {}) : [s.cities || {}];
-        for (const cities of groups) for (const ids of Object.values(cities)) for (const id of ids) countryOf[id] = s.id;
-      }
-    }
-    const jobs = [];
-    for (const x of state.listings || []) {
-      if (x.y !== 3 || countryOf[x.l] !== country) continue; // type 3 = intern
-      let description = '';
-      try {
-        const d = await get(`https://www.tesla.com/cua-api/careers/job/${x.id}`);
-        description = stripHtml([d.jobDescription, d.jobResponsibilities, d.jobRequirements].filter(Boolean).join('\n'));
-      } catch (e) {
-        // keep the job without a description
-      }
-      jobs.push({
-        id: `tesla-${x.id}`,
-        title: x.t.trim(),
-        location: [state.lookup?.locations?.[x.l], country].filter(Boolean).join(', '),
-        url: `https://www.tesla.com/careers/search/job/${x.id}`,
-        posted: null,
-        description,
-      });
-    }
-    return jobs;
-  },
 };
 
 const watchlist = JSON.parse(await readFile(new URL('../data/watchlist.json', import.meta.url), 'utf8'));
