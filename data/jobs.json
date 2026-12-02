@@ -4298,5 +4298,21 @@
     "fitsMay": null,
     "score": 6,
     "num": 1181
+  },
+  {
+    "id": "oc-ebfr-12037",
+    "title": "Systems and Reliability Engineering Intern",
+    "location": "Houston, TX, United States",
+    "url": "https://ebfr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/job/12037",
+    "posted": "2026-12-02",
+    "description": "This is a paid Summer Internship Program (late May to early August). As an intern with our Systems and Reliability Engineering group, you’ll support practical engineering work involving requirements, technical risk, reliability, testing, and engineering data analysis. Your job responsibilities and projects will be based upon your experience and educational background to provide real-life application of your classroom knowledge. You’ll work closely with a mentor to ensure your developmental goals are met and that you meet your performance expectations. This is an exciting opportunity to gain real-world experience and accelerate your career by working with a leader in the oil and gas, aerospace, and entertainment industries. Support the organization and review of engineering requirements, system information, and traceability records. Assist with risk and reliability activities such as FMEA/FMECA, failure-data review, and reliability assessments. Support verification and testing activities, including test preparation, data review, and documentation of results. Analyze engineering or operational data using tools such as Excel, Power BI, Python, or MATLAB. Summarize findings in clear reports or presentations and participate in technical meetings and design reviews. REQUIRED 3rd or 4th year undergraduate student at an accredited university, pursuing a degree in Mechanical Engineering, Electrical Engineering, Systems Engineering, Computer Engineering, Computer Science, Industrial Engineering, or another relevant technical discipline. Minimum 3.0 GPA. Experience with Microsoft Office, including Excel and PowerPoint. Must be legally authorized to work in the United States without company sponsorship now and in the future. No relocation or housing assistance is being offered. DESIRED Coursework or project experience in systems engineering, reliability, statistics, product development, testing, programming, or data analytics. Experience with Power BI, Python, MATLAB, laboratory work, student design teams, robotics, automotive projects, or similar technical activities is preferred.",
+    "company": "Oceaneering",
+    "source": "auto",
+    "bc": false,
+    "solidworks": false,
+    "startLabel": null,
+    "fitsMay": null,
+    "score": 2,
+    "num": 1233
   }
 ]
