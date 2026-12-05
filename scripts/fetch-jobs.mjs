@@ -352,6 +352,18 @@ if (problems.length) {
   out.push(...previous.filter((j) => failed.has(j.company)));
 }
 
+// Blocked sources: postings from these sites are dropped, whichever feed found them (JSearch often lists them as the apply link).
+// To block another site, add its domain to the list.
+{
+  const BLOCKED_SITES = ['jobleads.com'];
+  const isBlocked = (j) => {
+    const text = `${j.url || ''} ${j.via || ''}`.toLowerCase().replace(/\s+/g, '');
+    return BLOCKED_SITES.some((s) => text.includes(s) || text.includes(s.split('.')[0]));
+  };
+  const before = out.length;
+  for (let i = out.length - 1; i >= 0; i--) if (isBlocked(out[i])) out.splice(i, 1);
+  if (out.length < before) console.log(`Blocked sources: dropped ${before - out.length} posting(s).`);
+}
 // Stable order so the file only changes when jobs actually change.
 out.sort((a, b) => a.id.localeCompare(b.id));
 // The same posting can come back from different searches with different ids; keep one per company + title + location.
