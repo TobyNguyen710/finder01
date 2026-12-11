@@ -19,8 +19,9 @@ export function isEarlyCareer(title = '') {
   return LEVEL_RE.test(title) && DEV_RE.test(title) && !SENIOR_RE.test(title);
 }
 
+// "bc" is the old field name; it now means Alberta (Calgary, Edmonton and so on).
 export function isBC(location = '') {
-  return /\b(BC|B\.C\.|British Columbia|Vancouver|Burnaby|Surrey|Richmond|Victoria|Pitt Meadows|Maple Ridge|Langley|Delta|Kelowna|Coquitlam|Abbotsford)\b/i.test(location);
+  return /\bAB\b/.test(location) || /\b(Alberta|Calgary|Edmonton|Red Deer|Lethbridge|Medicine Hat|Airdrie|Fort McMurray)\b/i.test(location);
 }
 
 export function mentionsSolidWorks(text = '') {

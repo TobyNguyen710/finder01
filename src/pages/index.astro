@@ -820,7 +820,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
 
         <section class="view" data-view="else" hidden>
           <h2>Elsewhere</h2>
-          <p class="sub">Employers outside BC. Same idea: open the careers page and search for "intern" or "co-op".</p>
+          <p class="sub">Employers outside Alberta. Same idea: open the careers page and search for "intern" or "co-op".</p>
           <div class="emptools"><button type="button" class="addbtn" data-emp-add="Elsewhere"><span class="ico" data-i="plus"></span>Employer</button></div>
           <div class="grid">
             {elseList.map((c) => (
@@ -946,7 +946,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         <label for="e-url">Careers link</label>
         <input id="e-url" type="url" placeholder="https://..." autocomplete="off" required />
         <label for="e-region">Where is it?</label>
-        <select id="e-region"><option value="BC">BC</option><option value="Elsewhere">Elsewhere</option></select>
+        <select id="e-region"><option value="BC">Alberta</option><option value="Elsewhere">Elsewhere</option></select>
         <label for="e-note">Note (optional)</label>
         <textarea id="e-note" maxlength="300"></textarea>
         <div class="err" id="e-err"></div>
@@ -1097,7 +1097,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         try { setEmployers(API && pass ? JSON.parse(lsGet('cf_emp') || '{}') : {}); } catch (e) { setEmployers({}); }
 
         // ---- posts added by hand (shared) ----
-        var BC_RE = /\b(BC|B\.C\.|British Columbia|Vancouver|Burnaby|Surrey|Richmond|Victoria|Kelowna|Langley|Delta|Pitt Meadows|Coquitlam|Abbotsford|Nanaimo|Squamish)\b/i;
+        var BC_RE = /\b(AB|Alberta|Calgary|Edmonton|Red Deer|Lethbridge|Medicine Hat|Airdrie|Fort McMurray)\b/;
         function postToJob(x) {
           var text = [x.title, x.company, x.note, x.desc].join(' ');
           return {
@@ -1154,8 +1154,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         function ownText(j) { return [j.title, j.company, j.note, j.description, j.company !== 'Event' ? (EMP[j.company] || '') : ''].join(' '); }
         var CRITERIA = [
           { id: 'f0', label: 'Picked', test: function (j) { return j.source === 'manual' || j.source === 'added'; } },
-          { id: 'f2', label: 'BC', test: function (j) { return !!j.bc; } },
-          { id: 'f3', label: 'Alberta', test: function (j) { return AB_RE.test(j.location || ''); } },
+          { id: 'f2', label: 'Alberta', test: function (j) { return !!j.bc; } },
           { id: 'f10', label: 'US', test: function (j) { return inUS(j); } },
           { id: 'f4', label: 'Full stack', test: function (j) { return /full[\s-]?stack/i.test(ownText(j)); } },
           { id: 'f5', label: 'Game dev', test: function (j) { return /\bgames?\b|gameplay|unity|unreal|godot/i.test(ownText(j)); } },
@@ -1618,10 +1617,10 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         function jobTags(j) {
           var mt = matchOf(j), t = el('div', 'tags');
           if (mt.tier) t.appendChild(tag(mt.tier === 'strong' ? 'Strong' : 'Good', mt.tier === 'strong' ? 't-red' : 't-orange', 'plus'));
-          if (j.bc) t.appendChild(tag('BC', 't-yellow'));
+          if (j.bc) t.appendChild(tag('Alberta', 't-yellow'));
           else if (inCanada(j)) t.appendChild(tag('Canada', 't-green'));
           else if (inUS(j)) t.appendChild(tag('US'));
-          else t.appendChild(tag('Outside BC'));
+          else t.appendChild(tag('Outside Alberta'));
           if (j.source === 'added' && j.kind === 'event') t.appendChild(tag('Event' + (j.eventDate ? ' \u00b7 ' + j.eventDate : ''), 'warn', 'cal'));
           else if (j.fitsMay === true) t.appendChild(tag(j.startLabel, 't-teal', 'check'));
           else if (j.fitsMay === false) t.appendChild(tag(j.startLabel, 'warn'));

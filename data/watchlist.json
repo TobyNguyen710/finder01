@@ -1,7 +1,7 @@
 [
   {
     "name": "Hootsuite",
-    "region": "BC",
+    "region": "CA",
     "type": "Company",
     "system": "Greenhouse",
     "mode": "auto",
@@ -14,7 +14,7 @@
   },
   {
     "name": "Thinkific",
-    "region": "BC",
+    "region": "CA",
     "type": "Company",
     "system": "Greenhouse",
     "mode": "auto",
@@ -27,7 +27,7 @@
   },
   {
     "name": "Later",
-    "region": "BC",
+    "region": "CA",
     "type": "Company",
     "system": "Greenhouse",
     "mode": "auto",
@@ -53,7 +53,7 @@
   },
   {
     "name": "Appnovation",
-    "region": "BC",
+    "region": "CA",
     "type": "Company",
     "system": "Greenhouse",
     "mode": "auto",
@@ -92,7 +92,7 @@
   },
   {
     "name": "Dialpad",
-    "region": "BC",
+    "region": "CA",
     "type": "Company",
     "system": "Greenhouse",
     "mode": "auto",
