@@ -375,5 +375,96 @@
       "board": "spotify"
     },
     "note": "Music streaming."
+  },
+  {
+    "name": "Lyft",
+    "region": "ON",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/lyft",
+    "feed": {
+      "type": "greenhouse",
+      "board": "lyft"
+    },
+    "note": "Rideshare. Toronto internships."
+  },
+  {
+    "name": "Asana",
+    "region": "CA",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/asana",
+    "feed": {
+      "type": "greenhouse",
+      "board": "asana"
+    },
+    "note": "Work software. Vancouver roles."
+  },
+  {
+    "name": "Smartsheet",
+    "region": "US",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/smartsheet",
+    "feed": {
+      "type": "greenhouse",
+      "board": "smartsheet"
+    },
+    "note": "Work software. Some remote-eligible roles."
+  },
+  {
+    "name": "Coinbase",
+    "region": "US",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/coinbase",
+    "feed": {
+      "type": "greenhouse",
+      "board": "coinbase"
+    },
+    "note": "Remote-first company."
+  },
+  {
+    "name": "MongoDB",
+    "region": "US",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/mongodb",
+    "feed": {
+      "type": "greenhouse",
+      "board": "mongodb"
+    },
+    "note": "Database company. Remote-friendly."
+  },
+  {
+    "name": "Nintendo",
+    "region": "US",
+    "type": "Game studio",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/nintendo",
+    "feed": {
+      "type": "greenhouse",
+      "board": "nintendo"
+    },
+    "note": "Game company."
+  },
+  {
+    "name": "Palantir",
+    "region": "US",
+    "type": "Company",
+    "system": "Lever",
+    "mode": "auto",
+    "url": "https://jobs.lever.co/palantir",
+    "feed": {
+      "type": "lever",
+      "board": "palantir"
+    },
+    "note": "Data software. Many early-career roles."
   }
 ]
