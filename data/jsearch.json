@@ -34,6 +34,30 @@
     {
       "query": "junior developer remote Canada",
       "country": "ca"
+    },
+    {
+      "query": "junior full stack developer remote",
+      "country": "ca"
+    },
+    {
+      "query": "junior software developer remote Canada",
+      "country": "ca"
+    },
+    {
+      "query": "junior developer hybrid Calgary AB",
+      "country": "ca"
+    },
+    {
+      "query": "junior game developer remote",
+      "country": "ca"
+    },
+    {
+      "query": "entry level web developer remote Canada",
+      "country": "ca"
+    },
+    {
+      "query": "junior developer hybrid Edmonton AB",
+      "country": "ca"
     }
   ],
   "countries": [
@@ -42,5 +66,5 @@
   "datePosted": "all",
   "pages": 1,
   "everyDays": 3,
-  "pollNow": "2026-12-11a"
+  "pollNow": "2026-12-11b"
 }
