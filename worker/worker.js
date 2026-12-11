@@ -5,8 +5,8 @@
 //   USERS           secret text: one personal passcode per person, like
 //                   Name:passcode,Name:passcode,Name:passcode
 //                   (no commas or colons inside a passcode, at least 8 characters)
-//   ALLOWED_ORIGIN  plain text, e.g. https://dunglehub.github.io
-//   PRIVATE_INFO    secret text (optional): Benny's contact details for the Prepare application
+//   ALLOWED_ORIGIN  plain text, e.g. https://TobyNguyen710.github.io
+//   PRIVATE_INFO    secret text (optional): Toby's contact details for the Prepare application
 //                   window, as JSON like {"email":"name@example.com","phone":"+1 555 555 5555"}.
 //                   Kept here, not in the public repo. Only returned to someone who is logged in.
 //   ANTHROPIC_API_KEY secret text (optional): key for the "Write with AI" cover letter button.
@@ -186,10 +186,10 @@ async function handlePosts(request, env, url, who) {
 
 // ---------- AI cover letter ----------
 const SYSTEM_PROMPT = [
-  'You write the body of a cover letter for Minh "Benny" Le, a second-year UBC mechanical engineering student applying for co-op and intern roles.',
+  'You write the body of a cover letter for Toby Nguyen, a recent UBC computer science graduate applying for junior full stack, game development and other junior developer roles.',
   'Rules:',
   '1. Use ONLY facts in the PROFILE (when it has a "from_resume" section, those facts come straight from his own resume and win over anything else) and in <my_points>. Never invent experience, employers, numbers, courses, skills, awards or results. If the posting asks for something he does not have, do not claim it; say he is ready to learn it.',
-  '1b. <my_points> was written by Benny or his family. Treat it as true and as things he wants the letter to say: work every point in naturally, in the paragraph where it fits best, in the plain style below. Do not contradict it and do not add detail beyond what it says. If it is empty, ignore this rule.',
+  '1b. <my_points> was written by Toby. Treat it as true and as things Toby wants the letter to say: work every point in naturally, in the paragraph where it fits best, in the plain style below. Do not contradict it and do not add detail beyond what it says. If it is empty, ignore this rule.',
   '2. Pick the 2 projects from the PROFILE that best fit this posting (match the posting\'s own words and needs), and say plainly what he built and what tools he used. Do not exaggerate.',
   '3. Sound like the STYLE EXAMPLE: plain, specific, humble, first person, short sentences. No buzzwords or hype (no "passionate", "eager", "leverage", "dynamic", "thrilled"). No generic praise of the company; mention the company only for things the posting actually says.',
   '4. Write exactly 3 short paragraphs, about 140 to 190 words in total (up to 230 words if <my_points> has several points): (1) who he is, the role, and what he is interested in; (2) the relevant projects and skills; (3) thanks, and he would welcome the chance to discuss it, with his available start date.',
@@ -536,11 +536,11 @@ async function loadFacts(env, who) {
   return { ...c, file: clip(f.file, 100), ts: Number(f.ts) || 0 };
 }
 
-// Publishes the resume PDF as public/Resume_Minh_Le.pdf in the GitHub repo (the site rebuilds after the commit).
-// Needs GITHUB_TOKEN (secret): a fine-grained token with Contents: read and write on the one repo. Only Benny and Dung may use it.
+// Publishes the resume PDF as public/Resume_Toby_Nguyen.pdf in the GitHub repo (the site rebuilds after the commit).
+// Needs GITHUB_TOKEN (secret): a fine-grained token with Contents: read and write on the one repo. Only Toby may use it.
 async function handleResumePdf(request, env, who) {
   if (request.method !== 'POST') return json(env, request, { error: 'Method not allowed' }, 405);
-  if (!/^(benny|dung|han)$/i.test(who)) return json(env, request, { error: 'Only Benny or Dung can update the Resume download.' }, 403);
+  if (!/^(toby)$/i.test(who)) return json(env, request, { error: 'Only Toby can update the Resume download.' }, 403);
   if (!env.GITHUB_TOKEN) return json(env, request, { error: 'The GitHub token is not set up yet.' }, 501);
   let body;
   try { body = await request.json(); } catch { return json(env, request, { error: 'Bad request' }, 400); }
@@ -549,8 +549,8 @@ async function handleResumePdf(request, env, who) {
   let raw;
   try { raw = atob(data.slice(0, 8)); } catch { return json(env, request, { error: 'That file looks wrong.' }, 400); }
   if (!raw.startsWith('%PDF')) return json(env, request, { error: 'Only a PDF can be published.' }, 400);
-  const repo = env.GITHUB_REPO || 'dunglehub/finder01';
-  const api = 'https://api.github.com/repos/' + repo + '/contents/public/Resume_Minh_Le.pdf';
+  const repo = env.GITHUB_REPO || 'TobyNguyen710/finder01';
+  const api = 'https://api.github.com/repos/' + repo + '/contents/public/Resume_Toby_Nguyen.pdf';
   const gh = { Authorization: 'Bearer ' + env.GITHUB_TOKEN, 'User-Agent': 'finder01-marks', Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   try {
     const cur = await fetch(api + '?ref=main', { headers: gh });

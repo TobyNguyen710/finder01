@@ -11,9 +11,12 @@ const MONTH_RE = new RegExp(`\\b(${MONTH_NAMES})\\.?,?\\s+(20\\d\\d)\\b`, 'i');
 const SEASON_RE = /\b(spring|summer|fall|autumn|winter)\s+(20\d\d)\b/i;
 const START_HINT_RE = /(start(?:ing|s)?|begin(?:ning|s)?|commenc\w*|available)/i;
 
-// Only keep intern / co-op / student style roles (Benny wants these ONLY).
+// Keep junior / entry-level / intern developer roles (full stack, web, game, general software).
+const LEVEL_RE = /\b(junior|jr\.?|entry[- ]level|new[- ]?grad(uate)?s?|graduate|early career|associate|apprentice|trainee|co-?op|intern(ship)?s?|student|work term)\b|\b(developer|engineer|programmer|sde|swe)\s*(i|1)\b/i;
+const DEV_RE = /\b(developer|engineer|programmer|software|full[- ]?stack|front[- ]?end|back[- ]?end|web|game|gameplay|qa|sdet|devops|swe|sde)\b/i;
+const SENIOR_RE = /\b(senior|sr\.?|staff|principal|lead|manager|director|head of|architect|vp)\b/i;
 export function isEarlyCareer(title = '') {
-  return /\b(co-?op|intern(ship)?s?|student|summer student|work term)\b/i.test(title);
+  return LEVEL_RE.test(title) && DEV_RE.test(title) && !SENIOR_RE.test(title);
 }
 
 export function isBC(location = '') {
@@ -49,23 +52,18 @@ export function detectStart(text = '') {
   return firstDate(plain);
 }
 
-// true = Benny can start (May 2027 or later), false = clearly starts before May 2027,
-// null = no start date stated (treated as a possible fit).
+// No start-date rule: every job is treated as a possible fit.
 export function fitsMay2027(start) {
-  if (!start) return null;
-  if (start.year > 2027) return true;
-  if (start.year < 2027) return false;
-  if (start.season) return start.season === 'summer' || start.season === 'fall' || start.season === 'autumn';
-  return start.month >= 5;
+  return null;
 }
 
 const KEYWORDS = [
-  [/battery|batteries|pack|cell\b|bms/i, 4],
-  [/\bev\b|electric vehicle|e-?mobility|powertrain/i, 3],
-  [/energy storage|renewable|clean ?energy|solar|grid|power electronics/i, 3],
-  [/solid\s?works/i, 4],
-  [/\bcad\b|mechanical design|enclosure|thermal|prototyp/i, 2],
-  [/mechanical/i, 2],
+  [/full[- ]?stack/i, 4],
+  [/\bgames?\b|gameplay|unity|unreal|godot/i, 4],
+  [/typescript|react|node\.?js|next\.?js|astro/i, 3],
+  [/python|postgres|sql|\bapi\b|socket/i, 2],
+  [/front[- ]?end|back[- ]?end|web developer/i, 2],
+  [/junior|entry[- ]level|new grad/i, 2],
 ];
 
 export function relevanceScore(text = '') {
