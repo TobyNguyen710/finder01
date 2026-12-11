@@ -1,70 +1,46 @@
 {
   "queries": [
-    "mechanical engineering co-op",
-    "battery engineering intern",
-    "renewable energy student",
-    "SolidWorks intern",
-    "clean energy co-op",
-    "EV mechanical engineering intern",
+    "junior developer",
+    "junior full stack developer",
+    "junior software developer",
+    "entry level software developer",
+    "new grad software engineer",
+    "junior game developer",
+    "associate software developer",
     {
-      "query": "mechanical engineering co-op Vancouver BC",
+      "query": "junior developer Calgary AB",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Burnaby BC",
+      "query": "junior full stack developer Calgary AB",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Calgary AB",
+      "query": "junior software developer Edmonton AB",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Edmonton AB",
+      "query": "junior developer Vancouver BC",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Toronto ON",
+      "query": "junior developer Toronto ON",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Ottawa ON",
+      "query": "junior game developer Canada",
       "country": "ca"
     },
     {
-      "query": "mechanical engineering co-op Montreal QC",
-      "country": "ca"
-    },
-    {
-      "query": "mechanical engineering co-op Waterloo ON",
-      "country": "ca"
-    },
-    {
-      "query": "Tesla engineering internship Canada",
-      "country": "ca"
-    },
-    {
-      "query": "Tesla mechanical engineer intern Ontario",
-      "country": "ca"
-    },
-    {
-      "query": "Tesla summer 2027 engineering intern Canada",
-      "country": "ca"
-    },
-    {
-      "query": "Tesla cell engineering internship Ontario",
-      "country": "ca"
-    },
-    {
-      "query": "Tesla Langley BC engineering intern",
+      "query": "junior developer remote Canada",
       "country": "ca"
     }
   ],
   "countries": [
-    "ca",
-    "us"
+    "ca"
   ],
   "datePosted": "all",
   "pages": 1,
   "everyDays": 3,
-  "pollNow": "2026-12-02b"
+  "pollNow": "2026-12-11a"
 }

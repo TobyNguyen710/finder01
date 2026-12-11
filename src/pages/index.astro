@@ -33,7 +33,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <title>Co-op Finder: Summer 2027</title>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
-    <meta name="description" content="Intern and co-op roles in battery, EV and clean-energy engineering, starting May 2027." />
+    <meta name="description" content="Junior, entry-level and intern developer roles: full stack, web and game development." />
     <style is:global>
       :root {
         --navy: #1f2530; --blue: #4f5c93; --blue-soft: #e7eaf5; --green: #2f8a57; --green-soft: #e1f0e6;
@@ -715,7 +715,6 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         </div>
         <div class="topright">
           <button type="button" class="linkbtn" id="clear-top" title="Untick all filters and empty the search box">Reset filters</button>
-          <a class="addbtn outline" id="resume-dl" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/Resume_Minh_Le.pdf`} download="Resume_Minh_Le.pdf" title="Download Benny's resume (PDF)" aria-label="Resume download"><span class="lbl">Resume</span><span class="ico" data-i="down"></span></a>
           <button type="button" class="addbtn outline" id="resume-up" title="Upload a new resume" aria-label="Resume upload"><span class="lbl">Resume</span><span class="ico" data-i="up"></span></button>
           <button type="button" class="addbtn" id="add-open"><span class="ico" data-i="plus"></span><span class="lbl">Post</span></button>
         </div>
@@ -960,7 +959,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
 
     <dialog id="add-dialog">
       <form method="dialog" id="add-form">
-        <h3>Add a posting for Benny</h3>
+        <h3>Add a posting</h3>
         <p class="who" style="margin:0">A job or an event you found. It goes straight into the Shortlist for everyone.</p>
         <div id="a-auto">
           <label for="a-source">Paste a link and the form fills itself in</label>
@@ -982,7 +981,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         </div>
         <label for="a-date" id="a-date-label">Start date (optional)</label>
         <input id="a-date" maxlength="40" placeholder="for example May 2027" autocomplete="off" />
-        <label for="a-note">Note for Benny (optional)</label>
+        <label for="a-note">Note (optional)</label>
         <textarea id="a-note" maxlength="600"></textarea>
         <div class="err" id="a-err"></div>
         <div class="row">
@@ -1155,15 +1154,14 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         function ownText(j) { return [j.title, j.company, j.note, j.description, j.company !== 'Event' ? (EMP[j.company] || '') : ''].join(' '); }
         var CRITERIA = [
           { id: 'f0', label: 'Picked', test: function (j) { return j.source === 'manual' || j.source === 'added'; } },
-          { id: 'f1', label: 'May 2027 +', test: function (j) { return j.fitsMay !== false; } },
           { id: 'f2', label: 'BC', test: function (j) { return !!j.bc; } },
           { id: 'f3', label: 'Alberta', test: function (j) { return AB_RE.test(j.location || ''); } },
           { id: 'f10', label: 'US', test: function (j) { return inUS(j); } },
-          { id: 'f4', label: 'Mechanical', test: function (j) { return topicTags(j).mech; } },
-          { id: 'f5', label: 'Battery', test: function (j) { return topicTags(j).battery; } },
-          { id: 'f6', label: 'EV', test: function (j) { return EV_RE.test(ownText(j)); } },
-          { id: 'f7', label: 'Clean energy', test: function (j) { return CLEAN_RE.test(ownText(j)); } },
-          { id: 'f8', label: 'SolidWorks', test: function (j) { return !!j.solidworks; } },
+          { id: 'f4', label: 'Full stack', test: function (j) { return /full[\s-]?stack/i.test(ownText(j)); } },
+          { id: 'f5', label: 'Game dev', test: function (j) { return /\bgames?\b|gameplay|unity|unreal|godot/i.test(ownText(j)); } },
+          { id: 'f6', label: 'Front end', test: function (j) { return /front[\s-]?end|react|typescript|\bweb\b/i.test(ownText(j)); } },
+          { id: 'f7', label: 'Back end', test: function (j) { return /back[\s-]?end|node\.?js|python|postgres|\bapi\b/i.test(ownText(j)); } },
+          { id: 'f8', label: 'Remote', test: function (j) { return /remote/i.test((j.location || '') + ' ' + (j.title || '')); } },
           { id: 'f9', label: 'Last 30 days', test: function (j) { var t = Date.parse(j.posted); return !isNaN(t) && Date.now() - t <= 30 * 86400000; } },
           { id: 'f11', label: 'All dates', test: function () { return true; } },
         ];
@@ -1215,8 +1213,6 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
             box.appendChild(lab);
             inp.addEventListener('change', function () {
               // "May 2027 +" and "All dates" cancel each other out.
-              if (inp.checked && c.id === 'f11') $('f1').checked = false;
-              if (inp.checked && c.id === 'f1') $('f11').checked = false;
               renderJobs(); renderTabs();
             });
           });
@@ -1308,7 +1304,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           renderAll();
         }
 
-        // Benny's email and phone live in the Worker (behind the login), never in the public files.
+        // Your email and phone live in the Worker (behind the login), never in the public files.
         var PRIVATE = {};
         function loadPrivate() {
           if (!API || !pass || PRIVATE.email || PRIVATE.phone) return;
@@ -1467,7 +1463,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
           var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); done(ok);
         }
-        // Follows the structure of Benny's own cover letter: header, "Re:" line, three short paragraphs.
+        // Follows the structure of your own cover letter: header, "Re:" line, three short paragraphs.
         var KNOWN_NEW_TOOLS = /\b(Autodesk Inventor|Inventor|AutoCAD|Creo|CATIA|Siemens NX|Ansys|Abaqus|Solid Edge|LabVIEW|Simulink|Revit)\b/gi;
         function buildLetter(j) {
           var app = PROFILE.application || {}, phr = PROFILE.interest_phrases || {};
@@ -1634,7 +1630,6 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           var tt = topicTags(j);
           if (tt.mech) t.appendChild(tag('Mechanical', 't-blue'));
           if (tt.battery) t.appendChild(tag('Battery', 't-indigo'));
-          if (j.solidworks) t.appendChild(tag('SolidWorks', 't-purple'));
           if (j.repost) t.appendChild(tag('Seen before' + (j.firstSeen ? ' \u00b7 first found ' + j.firstSeen : '') + (j.posted ? ' \u00b7 posted ' + j.posted : ''), 'warn'));
           if (j.source === 'manual') t.appendChild(tag('Hand-picked', 'info'));
           if (j.source === 'added') t.appendChild(tag('Added' + (j.addedBy ? ' by ' + j.addedBy : ''), 'info'));
@@ -1768,7 +1763,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           if (who) { chip.appendChild(avatar(who)); chip.appendChild(el('span', null, who)); }
           else chip.appendChild(el('span', null, API ? 'Log in' : 'Set your name'));
           if (!(API && who)) $('menu').hidden = true;
-          $('resume-dl').classList.toggle('show', !!who); $('resume-up').classList.toggle('show', !!who);
+          $('resume-up').classList.toggle('show', !!who);
           var msg = flashMsg || (link === 'locked' ? 'Log in to share picks.' : link === 'offline' ? 'The shared list is unreachable right now. Marks are kept on this device.' : '');
           var f = $('status'); f.textContent = msg; f.hidden = !msg;
         }
@@ -2186,7 +2181,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
               var tt = $('r-toast'); tt.textContent = '\u2713 Saved. AI letters will now use your resume facts.'; tt.style.display = 'block';
               btn.textContent = 'Saved \u2713'; clearTimeout(window.__rsT);
               window.__rsT = setTimeout(function () { tt.style.display = 'none'; btn.textContent = 'Save'; }, 3500);
-              if (pendingPdf && /^(benny|dung|han)$/i.test(who || '')) {
+              if (pendingPdf && /^(toby)$/i.test(who || '')) {
                 var data = pendingPdf; pendingPdf = '';
                 tt.textContent = '\u2713 Saved. Updating the Resume download\u2026';
                 return fetch(API + '/resumepdf', { method: 'POST', cache: 'no-store', headers: resumeHeaders(), body: JSON.stringify({ data: data }) })

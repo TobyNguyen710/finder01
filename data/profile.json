@@ -1,172 +1,160 @@
 {
-  "name": "Benny",
-  "about": "UBC 2nd-year mechanical engineering (expected May 2029). Interested in sustainable energy storage, thermal management, fluid systems and mechanical design, with hands-on fabrication. Built from his portfolio, resume and LinkedIn. Edit the keyword lists below to change how jobs are ranked.",
+  "name": "Toby",
+  "about": "UBC Computer Science graduate (BSc, June 2026) looking for junior full stack or game development roles. Built a public website on Cloudflare Workers as a full stack intern, plus a real-time collaborative whiteboard with tests and CI. Edit the keyword lists below to change how jobs are ranked.",
   "skills": {
-    "design_cad": [
-      "SolidWorks (3D modelling, flow simulation)",
-      "Fusion 360",
-      "PrusaSlicer",
-      "technical drawing"
-    ],
-    "electronics": [
-      "KiCad PCB design",
-      "Arduino",
-      "soldering",
-      "basic circuits and sensors"
-    ],
-    "programming": [
-      "Embedded C/C++",
+    "languages": [
+      "TypeScript",
+      "JavaScript",
       "Python",
-      "MATLAB",
-      "Git/GitHub"
+      "SQL",
+      "Java",
+      "C#",
+      "C++",
+      "HTML/CSS"
     ],
-    "fabrication": [
-      "3D printing (FDM)",
-      "machining",
-      "manual fabrication",
-      "sheet metal fabrication"
+    "frameworks": [
+      "React",
+      "Astro",
+      "Node.js",
+      "Socket.IO",
+      "Next.js",
+      "Vite",
+      "REST APIs",
+      "OAuth"
     ],
-    "data": [
-      "Excel system modelling and data analysis"
+    "data_cloud": [
+      "PostgreSQL (Supabase)",
+      "MongoDB",
+      "Cloudflare Workers",
+      "Vercel",
+      "Render"
+    ],
+    "testing": [
+      "Vitest",
+      "Jest",
+      "GitHub Actions CI",
+      "ESLint"
+    ],
+    "practices": [
+      "Git and pull requests",
+      "Agile",
+      "role-based access control",
+      "accessibility (WCAG AA)"
     ]
   },
   "projects": [
-    "a two-speed hand-crank generator that charges a phone, modelled in SolidWorks and 3D printed",
-    "a 4-DOF robotic arm with a custom KiCad circuit board",
-    "a 3D-printed adaptive toothpaste dispenser designed in SolidWorks",
-    "a pick-and-place crane prototype using an ultrasonic sensor and a servo motor",
-    "a sheet-metal underwater retrieval claw for an APSC 101 design competition",
-    "a five-year Excel simulation of an off-grid rainwater system, built with a team of five"
+    "White Pen Studios website: built with Astro and strict TypeScript on Cloudflare Workers, with a Patreon API integration, CI and 43 unit tests",
+    "a real-time collaborative whiteboard with React, Socket.IO and PostgreSQL, with role-based access and 238 tests",
+    "a computer vision pipeline for SoccerNet jersey recognition in Python and YOLOv8 that raised tracklet accuracy from 67% to 91%",
+    "a Python desktop app that parses project files and generates a resume and portfolio (capstone)",
+    "a Discord-style chat app in Next.js, React, TypeScript and MongoDB, where I built the server list and member list features"
   ],
   "interests": [
     {
-      "label": "Battery / EV",
+      "label": "Full stack",
       "weight": 4,
-      "pattern": "batter(y|ies)|energy storage|lithium|cell engineer|electric vehicle|\\bEVs?\\b|power ?pack|powertrain|solar vehicle|thermal management"
+      "pattern": "full[- ]?stack|web (app|developer|development)"
     },
     {
-      "label": "Renewable energy",
+      "label": "Game dev",
+      "weight": 4,
+      "pattern": "\\bgames?\\b|gameplay|unity|unreal|godot|game (engine|dev)"
+    },
+    {
+      "label": "TypeScript / React",
       "weight": 3,
-      "pattern": "renewable|clean ?energy|solar|wind|hydro|geothermal|hydrogen|fuel cell|grid|decarboni[sz]|sustainab|generator"
+      "pattern": "typescript|javascript|react|next\\.?js|node\\.?js|astro|vite"
     },
     {
-      "label": "Thermal / fluids",
-      "weight": 3,
-      "pattern": "thermal|heat transfer|cooling|fluid|flow simulation|\\bCFD\\b|hvac|pump|piping"
-    },
-    {
-      "label": "SolidWorks / CAD",
-      "weight": 3,
-      "pattern": "solid\\s?works|\\bCAD\\b|fusion 360|\\bGD&T\\b|3d model"
-    },
-    {
-      "label": "Mechanical",
-      "weight": 3,
-      "pattern": "mechanical|mechatronic|\\bmech\\.? eng"
-    },
-    {
-      "label": "Hands-on build",
+      "label": "Back end / data",
       "weight": 2,
-      "pattern": "prototyp|product design|3d print|additive|machin|fabricat|sheet metal|assembly|hands-on"
+      "pattern": "back[- ]?end|\\bapi\\b|postgres|sql|python|mongodb|rest"
     },
     {
-      "label": "Electronics / PCB",
+      "label": "Cloud / DevOps",
       "weight": 2,
-      "pattern": "\\bPCB\\b|kicad|arduino|embedded|firmware|circuit|electronics|soldering"
+      "pattern": "cloudflare|aws|ci/?cd|github actions|devops|serverless"
     },
     {
-      "label": "Simulation / analysis",
+      "label": "Testing",
       "weight": 1,
-      "pattern": "simulat|matlab|FEA\\b|stress analysis|data analysis"
+      "pattern": "vitest|jest|unit test|integration test|\\bqa\\b"
     },
     {
-      "label": "Testing / manufacturing",
+      "label": "Computer vision / ML",
       "weight": 1,
-      "pattern": "\\btest(ing)? engineer|validation|manufactur|process engineer|quality"
-    },
-    {
-      "label": "Robotics / controls",
-      "weight": 1,
-      "pattern": "robot|automation|controls"
+      "pattern": "computer vision|machine learning|yolo|\\bml\\b"
     }
   ],
   "avoid": [
     {
-      "label": "Not engineering",
+      "label": "Not a fit",
       "weight": -4,
-      "pattern": "software (engineer|developer)|data scien|machine learning|marketing|sales|accounting|finance|human resources|\\bHR\\b|legal|recruit"
+      "pattern": "sales|accounting|marketing|human resources|\\bHR\\b|legal|recruit|mechanical|civil"
     }
   ],
   "experience": [
-    "Club volleyball coach, Volleydome (Jan 2024 to Aug 2026): leadership and communication",
-    "Community event volunteer (2023)"
+    "Full Stack Developer Intern, White Pen Studios (Oct 2026 to present, remote)",
+    "Front-End Developer, Defitkit (May to Aug 2025, remote)"
   ],
-  "looking_for": "Internships and co-ops; applying to UBC design teams.",
-  "fullName": "Minh Le",
+  "looking_for": "Junior developer roles, ideally full stack or game development. Open to any junior software role.",
+  "fullName": "Toby Nguyen",
   "application": {
-    "work_authorization": "Canadian citizen",
-    "available": "May 2027",
-    "school": "University of British Columbia, BASc Mechanical Engineering, second year, expected graduation May 2029",
+    "work_authorization": "",
+    "available": "Immediately",
+    "school": "University of British Columbia, BSc Computer Science, graduated June 2026",
     "links": {
-      "Portfolio": "https://minhl6.github.io/portfolio/",
-      "Resume": "https://minhl6.github.io/portfolio/resume",
-      "LinkedIn": "https://www.linkedin.com/in/minh-le-26b0103b1/",
-      "GitHub": "https://github.com/minhl6"
+      "Portfolio": "https://toby-nguyen.vercel.app",
+      "LinkedIn": "https://linkedin.com/in/toby-nguyen2003",
+      "GitHub": "https://github.com/TobyNguyen710"
     },
     "names": {
-      "First name": "Minh",
-      "Last name": "Le",
-      "Preferred first name": "Benny"
+      "First name": "Toby",
+      "Last name": "Nguyen",
+      "Preferred first name": "Toby"
     },
     "location": "Calgary, Alberta",
-    "experience_with": "CAD, 3D printing, and prototyping",
-    "comfortable_with": "Microsoft Office"
+    "experience_with": "React, TypeScript, Node.js, Cloudflare Workers and PostgreSQL",
+    "comfortable_with": "Git, GitHub Actions and testing with Vitest"
   },
   "project_blurbs": [
     {
-      "name": "Two-speed hand-crank generator",
-      "tags": "battery|energy|generator|solar|renewable|electric|drivetrain|gear|mechanical|solidworks|test|3d print",
-      "phrase": "a two-speed hand-crank generator that charges a phone, modelled in SolidWorks and 3D printed"
+      "name": "White Pen Studios website",
+      "tags": "web|full.?stack|astro|typescript|cloudflare|api|frontend|front.?end|ci|test",
+      "phrase": "the White Pen Studios website, built with Astro and TypeScript on Cloudflare Workers with a Patreon API integration and automated tests"
     },
     {
-      "name": "Leader-follower robotic arm",
-      "tags": "robot|automation|controls|electronics|pcb|embedded|arduino|firmware|mechatronic",
-      "phrase": "a 4-DOF robotic arm with a custom KiCad circuit board"
+      "name": "Collaborative whiteboard",
+      "tags": "full.?stack|react|socket|real.?time|postgres|node|backend|back.?end|auth|test|game|multiplayer",
+      "phrase": "a real-time collaborative whiteboard built with React, Socket.IO and PostgreSQL, with role-based access and 238 tests"
     },
     {
-      "name": "Adaptive toothpaste dispenser",
-      "tags": "product design|prototyp|3d print|solidworks|cad|consumer|drawing|mechanical|design",
-      "phrase": "a 3D-printed adaptive toothpaste dispenser designed in SolidWorks"
+      "name": "SoccerNet jersey recognition",
+      "tags": "python|vision|machine learning|ml|ai|data|research",
+      "phrase": "a computer vision pipeline in Python and YOLOv8 that raised tracklet accuracy from 67% to 91%"
     },
     {
-      "name": "Pick-and-place crane",
-      "tags": "automation|robot|sensor|controls|mechatronic|servo|embedded|prototyp",
-      "phrase": "a pick-and-place crane prototype using an ultrasonic sensor and a servo motor"
+      "name": "Artifact mining capstone",
+      "tags": "python|desktop|parsing|tool|automation|logging",
+      "phrase": "a Python desktop app that parses project files and generates a resume and portfolio"
     },
     {
-      "name": "Chompy underwater retrieval claw",
-      "tags": "sheet metal|fabricat|manufactur|machin|assembly|hands-on",
-      "phrase": "a sheet-metal underwater retrieval claw for an APSC 101 design competition"
-    },
-    {
-      "name": "Rainwater harvester simulation",
-      "tags": "water|simulat|model|analysis|system|sustainab|fluid|pump|data|process",
-      "phrase": "a five-year Excel simulation of an off-grid rainwater system, built with a team of five"
+      "name": "Accord chat app",
+      "tags": "next|react|typescript|mongodb|full.?stack|chat|team",
+      "phrase": "a team-built Discord-style chat app in Next.js and MongoDB, where I owned the server list and member list features"
     }
   ],
   "interest_phrases": {
-    "Battery / EV": "battery and EV hardware, including design, prototyping, and testing",
-    "Renewable energy": "renewable energy hardware, including mechanical design and hands-on prototyping",
-    "Thermal / fluids": "thermal management and fluid systems, including analysis and design",
-    "SolidWorks / CAD": "hands-on mechanical design work, including CAD modelling and drawings",
-    "Mechanical": "hands-on mechanical design work, including drawings, CAD modelling, and problem solving",
-    "Hands-on build": "hands-on building and prototyping",
-    "Electronics / PCB": "combining mechanical design with electronics",
-    "default": "hands-on engineering work, including design, prototyping, and problem solving"
+    "Full stack": "full stack web development, including building features across the front end, back end and database",
+    "Game dev": "game development and building interactive, real-time experiences",
+    "TypeScript / React": "building web applications with TypeScript and React",
+    "Back end / data": "back-end development, APIs and databases",
+    "Cloud / DevOps": "shipping reliable software with CI and cloud deployment",
+    "default": "junior software development, including building features, writing tests and learning from a team"
   },
   "style_example": [
-    "Iâ€™m a first-year Mechanical Engineering student at the University of British Columbia applying for the Mechanical Engineering Summer Student role with The City of Calgary. Iâ€™m interested in hands-on mechanical design work, including drawings, CAD modelling, documentation, and problem solving, in a public-service environment.",
-    "Through coursework and projects, Iâ€™ve gained practical experience with CAD and prototyping, including a 3D-printed adaptive toothpaste dispenser designed in SolidWorks and a pick-and-place crane prototype using an ultrasonic sensor and a servo motor. Iâ€™m comfortable with Microsoft Office and ready to learn Autodesk Inventor quickly.",
-    "Thank you for your consideration. Iâ€™d appreciate the opportunity to discuss how I can contribute and grow with your team this summer."
+    "I’m a recent UBC Computer Science graduate applying for the Junior Full Stack Developer role at your company. I’m interested in building web applications across the front end, back end and database.",
+    "In my internship at White Pen Studios I built a public website with Astro and TypeScript on Cloudflare Workers, integrated the Patreon API, and set up CI with 43 unit tests. I also built a real-time collaborative whiteboard with React, Socket.IO and PostgreSQL, with role-based access and 238 tests.",
+    "Thank you for your consideration. I’d appreciate the opportunity to discuss how I can contribute and grow with your team."
   ]
 }

@@ -192,7 +192,7 @@ async function jsearchRun(cfg, key) {
   for (const q of cfg.queries) if (typeof q !== 'string') plan.push({ query: q.query, country: q.country || 'ca' });
   {
     for (const { query, country } of plan) {
-      const qs = new URLSearchParams({ query, country, employment_types: 'INTERN', date_posted: cfg.datePosted || 'all', num_pages: String(cfg.pages || 1) });
+      const qs = new URLSearchParams({ query, country, date_posted: cfg.datePosted || 'all', num_pages: String(cfg.pages || 1) });
       let res = await fetch(`${hosts[host].url}?${qs}`, { headers: { ...UA, ...hosts[host].headers } });
       if ((res.status === 401 || res.status === 403) && host === 0) {
         host = 1;
@@ -203,7 +203,7 @@ async function jsearchRun(cfg, key) {
       for (const j of data.data || []) {
         if (seen.has(j.job_id)) continue;
         const types = (j.job_employment_types || [j.job_employment_type]).join(' ');
-        if (!isEarlyCareer(j.job_title) && !/INTERN/i.test(types)) continue;
+        if (!isEarlyCareer(j.job_title)) continue;
         // Many postings have no date at all (kept); drop ones that clearly are old.
         if (j.job_posted_at_datetime_utc && Date.now() - Date.parse(j.job_posted_at_datetime_utc) > 120 * 864e5) continue;
         seen.set(j.job_id, enrich({
