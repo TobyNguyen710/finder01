@@ -1,7 +1,7 @@
 // Pulls jobs from public job-board APIs (Greenhouse, Lever, Workable, Workday, SmartRecruiters) and writes data/jobs.json.
 // Only official public job-board endpoints are used (no scraping).
 import { readFile, writeFile } from 'node:fs/promises';
-import { isEarlyCareer, wantedLocation, stripHtml, enrich } from './lib/classify.mjs';
+import { isEarlyCareer, isTechTitle, remoteOkForCanada, wantedLocation, stripHtml, enrich } from './lib/classify.mjs';
 
 const UA = { 'User-Agent': 'coop-finder (personal student project)' };
 
@@ -78,12 +78,17 @@ const fetchers = {
     const tenant = host.split('.')[0];
     const base = `https://${host}.myworkdayjobs.com`;
     const seen = new Map();
-    for (const q of ['co-op', 'coop', 'intern', 'student']) {
-      const res = await fetch(`${base}/wday/cxs/${tenant}/${site}/jobs`, {
-        method: 'POST',
-        headers: { ...UA, 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: q }),
-      });
+    for (const q of ['junior', 'entry level', 'graduate', 'developer', 'software', 'technical support', 'help desk', 'QA tester', 'data analyst', 'associate', 'intern', 'co-op']) {
+      let res;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await new Promise((r) => setTimeout(r, 700 + attempt * 2500)); // Workday limits fast requests
+        res = await fetch(`${base}/wday/cxs/${tenant}/${site}/jobs`, {
+          method: 'POST',
+          headers: { ...UA, 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: q }),
+        });
+        if (res.status !== 429) break;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       for (const j of data.jobPostings || []) {
@@ -173,6 +178,139 @@ for (const company of feeds) {
   } catch (err) {
     problems.push(`${company.name}: ${err.message}`);
     console.warn(`! ${company.name} failed (${err.message})`);
+  }
+}
+
+
+// ---- Free remote-job sites (no key needed): Himalayas, Jobicy, Remotive, Remote OK, We Work Remotely ----
+// Each one is asked for jobs and we keep junior tech roles that Canadians may apply to. Links go back to the source site.
+const AGG_TIMEOUT = 25000;
+async function aggJson(url) {
+  const res = await fetch(url, { headers: { ...UA, Accept: 'application/json' }, signal: AbortSignal.timeout(AGG_TIMEOUT) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+const aggSources = {
+  async himalayas() {
+    const found = [];
+    for (const q of ['junior developer', 'junior software engineer', 'entry level software', 'junior full stack', 'junior QA', 'software tester', 'IT support', 'help desk', 'junior data analyst', 'new grad', 'junior game developer', 'graduate developer']) {
+      for (const country of ['CA', '']) {
+        let d;
+        try { d = await aggJson(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&sort=recent${country ? `&country=${country}` : ''}`); } catch { continue; }
+        for (const j of d.jobs || []) {
+          const level = Array.isArray(j.seniority) ? j.seniority.join(' ') : String(j.seniority || '');
+          if (!(isEarlyCareer(j.title) || (/entry|junior/i.test(level) && isTechTitle(j.title)))) continue;
+          if (!remoteOkForCanada(j.locationRestrictions)) continue;
+          found.push({
+            id: `ag-hm-${String(j.guid || j.applicationLink).split('/').pop().slice(-40)}`,
+            title: j.title, company: j.companyName, via: 'Himalayas',
+            location: 'Remote' + ((j.locationRestrictions || []).includes('Canada') ? ' (Canada)' : ''),
+            url: j.applicationLink || j.guid,
+            posted: j.pubDate ? new Date(Number(j.pubDate) * 1000).toISOString().slice(0, 10) : null,
+            description: stripHtml(j.description || j.excerpt || ''),
+          });
+        }
+      }
+    }
+    return found;
+  },
+  async jobicy() {
+    const found = [];
+    for (const qs of ['geo=canada', 'tag=junior', 'tag=entry+level', 'tag=qa', 'tag=support', 'tag=python', 'tag=javascript']) {
+      let d;
+      try { d = await aggJson(`https://jobicy.com/api/v2/remote-jobs?count=50&${qs}`); } catch { continue; }
+      for (const j of d.jobs || []) {
+        const level = String(j.jobLevel || '') + ' ' + [].concat(j.jobLevelSlugs || []).join(' ');
+        if (!(isEarlyCareer(j.jobTitle) || (/junior|entry/i.test(level) && isTechTitle(j.jobTitle)))) continue;
+        if (!remoteOkForCanada(j.jobGeo)) continue;
+        found.push({
+          id: `ag-jc-${j.id}`, title: j.jobTitle, company: j.companyName, via: 'Jobicy',
+          location: `Remote (${j.jobGeo || 'anywhere'})`, url: j.url,
+          posted: j.pubDate ? String(j.pubDate).slice(0, 10) : null,
+          description: stripHtml(j.jobDescription || j.jobExcerpt || ''),
+        });
+      }
+    }
+    return found;
+  },
+  async remotive() {
+    const found = [];
+    for (const cat of ['software-dev', 'qa', 'devops', 'data', 'customer-support']) {
+      let d;
+      try { d = await aggJson(`https://remotive.com/api/remote-jobs?category=${cat}&limit=200`); } catch { continue; }
+      for (const j of d.jobs || []) {
+        if (!isEarlyCareer(j.title) || !remoteOkForCanada(j.candidate_required_location)) continue;
+        found.push({
+          id: `ag-rm-${j.id}`, title: j.title, company: String(j.company_name || '').trim(), via: 'Remotive',
+          location: `Remote (${j.candidate_required_location || 'anywhere'})`, url: j.url,
+          posted: j.publication_date ? String(j.publication_date).slice(0, 10) : null,
+          description: stripHtml(j.description || ''),
+        });
+      }
+    }
+    return found;
+  },
+  async remoteok() {
+    const d = await aggJson('https://remoteok.com/api');
+    const found = [];
+    for (const j of Array.isArray(d) ? d : []) {
+      if (!j || !j.position) continue;
+      if (!isEarlyCareer(j.position) || !remoteOkForCanada(j.location)) continue;
+      found.push({
+        id: `ag-ro-${j.id}`, title: j.position, company: j.company, via: 'Remote OK',
+        location: `Remote (${j.location || 'anywhere'})`, url: j.url,
+        posted: j.date ? String(j.date).slice(0, 10) : null,
+        description: stripHtml(j.description || ''),
+      });
+    }
+    return found;
+  },
+  async weworkremotely() {
+    const found = [];
+    for (const cat of ['remote-programming-jobs', 'remote-full-stack-programming-jobs', 'remote-front-end-programming-jobs', 'remote-back-end-programming-jobs', 'remote-devops-sysadmin-jobs', 'remote-customer-support-jobs']) {
+      let xml;
+      try {
+        const res = await fetch(`https://weworkremotely.com/categories/${cat}.rss`, { headers: UA, signal: AbortSignal.timeout(AGG_TIMEOUT) });
+        if (!res.ok) continue;
+        xml = await res.text();
+      } catch { continue; }
+      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const tag = (n) => (m[1].match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1] || '';
+        const raw = stripHtml(tag('title').replace(/<!\[CDATA\[|\]\]>/g, ''));
+        const [company, ...rest] = raw.split(': ');
+        const title = rest.join(': ') || raw;
+        const region = stripHtml(tag('region'));
+        if (!isEarlyCareer(title) || !remoteOkForCanada(region)) continue;
+        const link = stripHtml(tag('link')) || (m[1].match(/https:\/\/weworkremotely\.com\/remote-jobs\/[^\s<"]+/) || [])[0];
+        found.push({
+          id: `ag-ww-${String(link).split('/').pop().slice(0, 60)}`, title, company: rest.length ? company : 'See posting', via: 'We Work Remotely',
+          location: `Remote (${region || 'anywhere'})`, url: link,
+          posted: tag('pubDate') ? new Date(tag('pubDate')).toISOString().slice(0, 10) : null,
+          description: stripHtml(tag('description')),
+        });
+      }
+    }
+    return found;
+  },
+};
+{
+  const have = new Set(out.map((j) => j.id));
+  for (const [name, run] of Object.entries(aggSources)) {
+    try {
+      const found = await run();
+      let kept = 0;
+      for (const j of found) {
+        if (!j.title || !j.url || have.has(j.id)) continue;
+        if (/\((Argentina|Brazil|Chile|Colombia|Mexico|Turkey|India|Poland|Romania|Philippines|Nigeria|Kenya|UK|Germany|France|Spain|Portugal|EMEA|APAC|LATAM)\)/i.test(j.title)) continue;
+        have.add(j.id);
+        out.push(enrich({ ...j, title: j.title.trim(), source: 'auto', description: (j.description || '').slice(0, 4000) }));
+        kept++;
+      }
+      console.log(`${name}: ${kept} junior remote jobs`);
+    } catch (err) {
+      problems.push(`${name}: ${err.message}`);
+      console.warn(`! ${name} failed (${err.message})`);
+    }
   }
 }
 

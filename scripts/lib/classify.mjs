@@ -16,7 +16,7 @@ const START_HINT_RE = /(start(?:ing|s)?|begin(?:ning|s)?|commenc\w*|available)/i
 const LEVEL_RE = /\b(junior|jr\.?|entry[- ]level|new[- ]?grad(uate)?s?|graduate|early[- ]career|associate|apprentice|trainee|co-?op|intern(ship)?s?|student|work term|level 1|tier 1|l1)\b|\b(developer|engineer|programmer|analyst|specialist|technician|administrator|tester|sde|swe)\s*,?\s*(i|1)\b/i;
 // Titles that are entry-level by nature, even without a level word.
 const ENTRY_TITLE_RE = /\b(help ?desk|service ?desk|desktop support|it support|it technician|it analyst|technical support|tech support|support technician|application support|qa (tester|analyst|engineer|specialist)|quality assurance (tester|analyst|engineer)|software tester|test analyst|game tester|qa tester|sdet|data analyst)\b/i;
-const TECH_RE = /\b(developer|programmer|software|full[- ]?stack|front[- ]?end|back[- ]?end|web|game|gameplay|qa|sdet|devops|swe|sde|help ?desk|service ?desk|support|tester|testing|test|data|systems?|network|security|cyber|cloud|sre|application|database|technology|technical|automation|platform|infrastructure|mobile|ios|android|python|java|react|node|machine learning|ai|computer)\b/i;
+const TECH_RE = /\b(developer|programmer|software|full[- ]?stack|front[- ]?end|back[- ]?end|web|game|gameplay|qa|sdet|devops|swe|sde|help ?desk|service ?desk|tester|testing|test|data|systems?|network|security|cyber|cloud|sre|application|database|technology|technical|automation|platform|infrastructure|mobile|ios|android|python|java|react|node|machine learning|ai|computer)\b/i;
 const IT_RE = /\bIT\b/;
 const NOT_TECH_RE = /\b(mechanical|electrical|civil|hardware|manufacturing|industrialization|field quality|sales|account executive|accounting|finance|marketing|recruit\w*|human resources|\bHR\b|legal|nurse|pharmac\w*|warehouse|driver|barista|cashier|retail|art|artist|design intern|producer|high school)\b/i;
 const SENIOR_RE = /\b(senior|sr\.?|staff|principal|lead|manager|director|head of|architect|vp|ii|iii|iv|level [2-9])\b/i;
@@ -27,10 +27,23 @@ export function isEarlyCareer(title = '') {
   return LEVEL_RE.test(title) && (TECH_RE.test(title) || IT_RE.test(title));
 }
 
+// For job sites that label seniority themselves: a tech title is enough when the site says entry level.
+export function isTechTitle(title = '') {
+  if (SENIOR_RE.test(title) || DEGREE_RE.test(title) || NOT_TECH_RE.test(title)) return false;
+  return TECH_RE.test(title) || IT_RE.test(title);
+}
+
+// Remote jobs listed on aggregator sites often say who may apply. Keep worldwide, North America or Canada.
+export function remoteOkForCanada(region = '') {
+  const r = Array.isArray(region) ? region.join(', ') : String(region || '');
+  if (!r.trim()) return true;
+  return /canada|worldwide|anywhere|global|north america|americas|international/i.test(r);
+}
+
 // Keep jobs in Canada, remote or hybrid, or with no location given. Drops on-site jobs in other countries.
 export function wantedLocation(location = '') {
   const l = String(location);
-  if (!l.trim()) return true;
+  if (!l.trim() || /^\d+ locations?$/i.test(l.trim())) return true;
   // "Remote - India" and similar are for people in that country.
   if (/\b(India|Japan|Singapore|Australia|Germany|France|Spain|Poland|Romania|Ireland|Brazil|Mexico|Philippines|Kingdom|UK|EMEA|APAC|Israel|Taiwan|Argentina|Colombia|Netherlands|Portugal|Italy|Sweden)\b/.test(l) && !/canada/i.test(l)) return false;
   if (/remote|hybrid|anywhere|work from home|\bcanada\b|, ON\b|, BC\b|, AB\b|, QC\b|, MB\b|, SK\b|, NS\b|, NB\b/i.test(l)) return true;

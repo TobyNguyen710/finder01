@@ -531,5 +531,109 @@
       "board": "airbnb"
     },
     "note": "Travel platform. Canada roles."
+  },
+  {
+    "name": "Suncor",
+    "region": "BC",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://suncor.wd1.myworkdayjobs.com/Suncor_External",
+    "feed": {
+      "type": "workday",
+      "board": "suncor.wd1/Suncor_External"
+    },
+    "note": "Calgary energy company. Has IT and data roles."
+  },
+  {
+    "name": "RBC",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1",
+    "feed": {
+      "type": "workday",
+      "board": "rbc.wd3/RBCGLOBAL1"
+    },
+    "note": "Bank. Technology roles across Canada."
+  },
+  {
+    "name": "TD Bank",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers",
+    "feed": {
+      "type": "workday",
+      "board": "td.wd3/TD_Bank_Careers"
+    },
+    "note": "Bank. Technology roles across Canada."
+  },
+  {
+    "name": "Manulife",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs",
+    "feed": {
+      "type": "workday",
+      "board": "manulife.wd3/MFCJH_Jobs"
+    },
+    "note": "Insurance. IT roles in Canada."
+  },
+  {
+    "name": "Sun Life",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs",
+    "feed": {
+      "type": "workday",
+      "board": "sunlife.wd3/Experienced-Jobs"
+    },
+    "note": "Insurance. IT roles in Canada."
+  },
+  {
+    "name": "CIBC",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://cibc.wd3.myworkdayjobs.com/search",
+    "feed": {
+      "type": "workday",
+      "board": "cibc.wd3/search"
+    },
+    "note": "Bank. Technology roles across Canada."
+  },
+  {
+    "name": "BMO",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://bmo.wd3.myworkdayjobs.com/External",
+    "feed": {
+      "type": "workday",
+      "board": "bmo.wd3/External"
+    },
+    "note": "Bank. Technology roles across Canada."
+  },
+  {
+    "name": "Autodesk",
+    "region": "CA",
+    "type": "Company",
+    "system": "Workday",
+    "mode": "auto",
+    "url": "https://autodesk.wd1.myworkdayjobs.com/Ext",
+    "feed": {
+      "type": "workday",
+      "board": "autodesk.wd1/Ext"
+    },
+    "note": "Design software."
   }
 ]
