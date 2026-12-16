@@ -31,7 +31,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <title>Co-op Finder: Summer 2027</title>
+    <title>Job Finder</title>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
     <meta name="description" content="Junior, entry-level and intern developer roles: full stack, web and game development." />
     <style is:global>
@@ -697,13 +697,59 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
       .brand { flex-wrap: nowrap; }
       .brand .usermenu { flex: none; }
       /* ===== END THEME v2 ===== */
+      /* ===== THEME v3: clearer navigation ===== */
+      /* The Resume upload only feeds the optional AI letters, so it is hidden to keep the top bar simple. */
+      #resume-up { display: none !important; }
+      /* My list tabs: the main control. Browse links (Jobs, employers): quiet text links. */
+      .pills button { font-size: .95rem !important; padding: 10px 18px !important; font-weight: 500; }
+      .pills button[aria-pressed=true] { background: #171a20 !important; color: #fff !important; }
+      .pills button .n { font-size: .85rem !important; opacity: .75; }
+      .nav button, .nav button + button { background: none !important; border-radius: 0 !important; padding: 4px 0 !important; font-size: .92rem !important; color: #55595f !important; font-weight: 500; border-bottom: 2px solid transparent !important; }
+      .nav button:hover { background: none !important; color: #171a20 !important; }
+      .nav button[aria-pressed=true], .nav button[aria-pressed=true]:hover { background: none !important; color: #171a20 !important; border-bottom-color: #171a20 !important; font-weight: 600; }
+      .nav button[aria-pressed=true] .cnt { color: #55595f !important; }
+      .nav button[hidden] { display: none !important; }
+      .nav button, .nav button + button { white-space: nowrap; justify-content: flex-start !important; gap: 6px !important; width: auto; }
+      .fbox > summary { background: #f4f4f4; border-radius: 999px; padding: 9px 18px !important; font-weight: 500; color: #171a20; font-size: .92rem !important; }
+      .fbox > summary::before { content: 'Filters'; }
+      .fbox > summary { font-size: 0 !important; }
+      .fbox > summary::before { font-size: .92rem; }
+      .fbox[open] > summary { background: #e8e8e8; }
+      .listhead { align-items: center; }
+      .listhead label { color: #55595f; font-size: .9rem; }
+      .tag.t-red { background: #1f9d55; color: #fff; }
+      @media (min-width: 961px) {
+        .side { align-items: center; row-gap: 14px; padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid #dedfe2; margin: 0 0 8px; }
+        .pills { order: 1; }
+        .nav { order: 2; margin-left: auto; gap: 20px !important; flex-wrap: nowrap; }
+        #sideemp, #sidejobs > .search { order: 3; flex: 0 1 240px !important; width: 240px !important; }
+        .fbox { order: 4; flex: 1 1 0 !important; min-width: 0; }
+        .built { order: 6; }
+        .fbox .fchecks { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+        .cols { gap: 48px; }
+        .main { padding-top: 8px; }
+      }
+      @media (max-width: 960px) {
+        #sidejobs { display: contents; }
+        .side { display: flex; flex-direction: column; gap: 14px !important; padding-top: 6px; }
+        .nav { order: 1; display: flex !important; flex-wrap: wrap; gap: 4px 16px !important; justify-content: flex-start; text-align: left; }
+        .nav button, .nav button + button { flex-direction: row !important; padding: 4px 0 !important; border-left: 0 !important; font-size: .86rem !important; }
+        .nav button .cnt { order: 0 !important; font-size: .8rem !important; font-weight: 500 !important; color: #55595f !important; margin-left: 4px !important; }
+        .pills { order: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .pills button { font-size: .95rem !important; padding: 12px 10px !important; }
+        #sideemp, #sidejobs > .search { order: 3; }
+        .fbox { order: 4; margin-top: 0 !important; }
+        .built { order: 5; margin-top: 0 !important; }
+      }
+      /* ===== END THEME v3 ===== */
+
     </style>
   </head>
   <body>
     <main class="app" id="app" data-api={config.api || ''}>
       <header class="top">
         <div class="brand">
-          <h1><button type="button" class="home" id="home" title="Back to the start">Co-op</button></h1>
+          <h1><button type="button" class="home" id="home" title="Back to the start">Job Finder</button></h1>
           <span class="live locked" id="live"><i></i><b>Live</b></span>
           <div class="usermenu">
             <button type="button" class="chip" id="chip" aria-haspopup="true" aria-expanded="false"></button>
@@ -716,7 +762,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         <div class="topright">
           <button type="button" class="linkbtn" id="clear-top" title="Untick all filters and empty the search box">Reset filters</button>
           <button type="button" class="addbtn outline" id="resume-up" title="Upload a new resume" aria-label="Resume upload"><span class="lbl">Resume</span><span class="ico" data-i="up"></span></button>
-          <button type="button" class="addbtn" id="add-open"><span class="ico" data-i="plus"></span><span class="lbl">Post</span></button>
+          <button type="button" class="addbtn" id="add-open" title="Add a job posting you found yourself"><span class="ico" data-i="plus"></span><span class="lbl">Add job</span></button>
         </div>
       </header>
       <div class="flash" id="status" role="status" hidden></div>
@@ -724,10 +770,10 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
       <div class="layout">
         <aside class="side">
           <nav class="nav" id="nav" aria-label="Sections">
-            <button type="button" title="Found" aria-label="Found" data-view="jobs" aria-pressed="true"><span class="ico" data-i="briefcase"></span>Found <span class="cnt" id="jobs-count">{jobs.length}</span></button>
-            <button type="button" title="Gov" aria-label="Gov" data-view="pub" aria-pressed="false"><span class="ico" data-i="briefcase"></span>Gov’nt <span class="cnt" id="cnt-pub">{pubList.length}</span></button>
-            <button type="button" title="Employers" aria-label="Employers" data-view="bc" aria-pressed="false"><span class="ico" data-i="people"></span>Hirer <span class="cnt" id="cnt-bc">{bcList.length}</span></button>
-            <button type="button" title="Elsewhere" aria-label="Elsewhere" data-view="else" aria-pressed="false"><span class="ico" data-i="pin"></span>Others <span class="cnt" id="cnt-else">{elseList.length}</span></button>
+            <button type="button" title="Jobs" aria-label="Jobs" data-view="jobs" aria-pressed="true"><span class="ico" data-i="briefcase"></span>Jobs <span class="cnt" id="jobs-count">{jobs.length}</span></button>
+            <button type="button" title="Gov" aria-label="Gov" data-view="pub" aria-pressed="false" hidden={pubList.length === 0}><span class="ico" data-i="briefcase"></span>Gov’nt <span class="cnt" id="cnt-pub">{pubList.length}</span></button>
+            <button type="button" title="Employers" aria-label="Employers" data-view="bc" aria-pressed="false"><span class="ico" data-i="people"></span>Alberta employers <span class="cnt" id="cnt-bc">{bcList.length}</span></button>
+            <button type="button" title="Elsewhere" aria-label="Elsewhere" data-view="else" aria-pressed="false"><span class="ico" data-i="pin"></span>Other employers <span class="cnt" id="cnt-else">{elseList.length}</span></button>
           </nav>
           <div id="sideemp" hidden>
             <div class="search">
@@ -739,8 +785,8 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           <div id="sidejobs">
             <div class="sep"></div>
             <div class="pills" id="tabs" role="group" aria-label="Show postings">
-              <button type="button" title="Review" aria-label="Review" data-tab="review" aria-pressed="false"><span class="ico" data-i="refresh"></span>Review <span class="n"></span></button>
-              <button type="button" title="Shortlist" aria-label="Shortlist" data-tab="shortlist" aria-pressed="true"><span class="ico" data-i="star"></span>Selected <span class="n"></span></button>
+              <button type="button" title="New jobs you have not rated yet" aria-label="To review" data-tab="review" aria-pressed="false"><span class="ico" data-i="refresh"></span>To review <span class="n"></span></button>
+              <button type="button" title="Jobs you want to apply to" aria-label="Shortlisted" data-tab="shortlist" aria-pressed="true"><span class="ico" data-i="star"></span>Shortlisted <span class="n"></span></button>
               <button type="button" title="Applied" aria-label="Applied" data-tab="applied" aria-pressed="false"><span class="ico" data-i="check"></span>Applied <span class="n"></span></button>
               <button type="button" title="Skipped" aria-label="Skipped" data-tab="skip" aria-pressed="false"><span class="ico" data-i="x"></span>Skipped <span class="n"></span></button>
             </div>
@@ -766,10 +812,10 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
               <div class="listcol">
                 <div class="listhead">
                   <span id="count"></span>
-                  <label>Sort by
+                  <label>Sort
                     <select id="sort" aria-label="Sort by">
-                      <option value="priority">Most stars</option>
                       <option value="best">Best match</option>
+                      <option value="priority">My star rating</option>
                       <option value="new">Newest</option>
                       <option value="marked">Recently skipped</option>
                       <option value="company">Company</option>
@@ -783,8 +829,8 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           </section>
 
         <section class="view" data-view="bc" hidden>
-          <h2>Employers</h2>
-          <p class="sub">These sites can't be pulled automatically, so each link goes straight to their careers page. Search for "intern" or "co-op". Use the buttons to keep track of the ones you've looked at. These are the BC ones.</p>
+          <h2>Alberta employers</h2>
+          <p class="sub">These sites can't be pulled automatically, so each link goes straight to their careers page. Search their site for "junior", "developer" or "IT". Use the buttons to keep track of the ones you've looked at. These are Alberta employers.</p>
           <div class="emptools"><button type="button" class="addbtn" data-emp-add="BC"><span class="ico" data-i="plus"></span>Employer</button></div>
           <div class="grid">
             {bcList.map((c) => (
@@ -820,7 +866,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
 
         <section class="view" data-view="else" hidden>
           <h2>Elsewhere</h2>
-          <p class="sub">Employers outside Alberta. Same idea: open the careers page and search for "intern" or "co-op".</p>
+          <p class="sub">Employers outside Alberta. Same idea: open the careers page and search for "junior", "developer" or "IT".</p>
           <div class="emptools"><button type="button" class="addbtn" data-emp-add="Elsewhere"><span class="ico" data-i="plus"></span>Employer</button></div>
           <div class="grid">
             {elseList.map((c) => (
@@ -1616,8 +1662,9 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         // Tag colours follow the filter order: red, orange, yellow, green, teal, blue, indigo, purple.
         function jobTags(j) {
           var mt = matchOf(j), t = el('div', 'tags');
-          if (mt.tier) t.appendChild(tag(mt.tier === 'strong' ? 'Strong' : 'Good', mt.tier === 'strong' ? 't-red' : 't-orange', 'plus'));
-          if (j.bc) t.appendChild(tag('Alberta', 't-yellow'));
+          if (mt.tier) t.appendChild(tag(mt.tier === 'strong' ? 'Strong match' : 'Good match', mt.tier === 'strong' ? 't-red' : 't-orange', 'plus'));
+          if (/remote/i.test(j.location || '')) t.appendChild(tag(/canada/i.test(j.location) ? 'Remote \u00b7 Canada' : 'Remote', 't-green'));
+          else if (j.bc) t.appendChild(tag('Alberta', 't-yellow'));
           else if (inCanada(j)) t.appendChild(tag('Canada', 't-green'));
           else if (inUS(j)) t.appendChild(tag('US'));
           else t.appendChild(tag('Outside Alberta'));
@@ -1625,7 +1672,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           else if (j.fitsMay === true) t.appendChild(tag(j.startLabel, 't-teal', 'check'));
           else if (j.fitsMay === false) t.appendChild(tag(j.startLabel, 'warn'));
           else if (j.source === 'added' && j.startLabel) t.appendChild(tag('Start: ' + j.startLabel, 'warn'));
-          else t.appendChild(tag('No start date', 'warn'));
+
           var tt = topicTags(j);
           if (tt.mech) t.appendChild(tag('Mechanical', 't-blue'));
           if (tt.battery) t.appendChild(tag('Battery', 't-indigo'));
@@ -1696,12 +1743,12 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           if (mt.tier && mt.why.length) body.appendChild(drow('Why', mt.why.join(' · ')));
           body.appendChild(el('hr'));
           var exp = el('div', 'exp');
-          exp.appendChild(el('div', 'exp-head', 'Post Info'));
+          exp.appendChild(el('div', 'exp-head', 'Details'));
           var inner = el('div');
           var ul = el('ul');
           function li(t) { ul.appendChild(el('li', null, t)); }
           if (j.kind === 'event') li('Event date: ' + (j.eventDate || 'not listed'));
-          else li('Start: ' + (j.startLabel || 'not listed') + (j.fitsMay === true ? ' (May 2027 or later: fits)' : j.fitsMay === false ? ' (before May 2027)' : ' (assumed to fit)'));
+          else if (j.startLabel) li('Start: ' + j.startLabel);
           if (j.posted) li('Posted: ' + j.posted);
           if (j.firstSeen) li('First found here: ' + j.firstSeen + (j.repost ? ' (this posting was seen before and came back)' : ''));
           if (j.seen) li('Last seen in search: ' + j.seen);
@@ -1709,9 +1756,6 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           li('Source: ' + (j.source === 'manual' ? 'hand-picked' : j.source === 'added' ? 'added by ' + (j.addedBy || 'someone') : 'found automatically'));
           var en = j.company !== 'Event' ? (EMP[j.company] || '') : '';
           if (en) li('About ' + j.company + ': ' + en);
-          var f = flags(j), hits = [];
-          CRITERIA.forEach(function (c, i) { if (f[i] && c.id !== 'f11') hits.push(i + ' ' + c.label); });
-          li('Matches these filters: ' + (hits.length ? hits.join(', ') : 'none of the 12'));
           inner.appendChild(ul);
           if (desc.length > short.length) {
             var dt = el('details'); dt.appendChild(el('summary', null, 'Full description'));
@@ -1778,7 +1822,7 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
         }
 
         // Default sort per tab (Review = Best match, Applied = Newest); a sort the person picks is remembered per tab.
-        var TAB_SORT = { review: 'best', applied: 'new', skip: 'marked' };
+        var TAB_SORT = { review: 'best', shortlist: 'best', applied: 'new', skip: 'marked' };
         var userSort = {};
         var sortTab = null;
         function renderJobs() {
@@ -1808,7 +1852,8 @@ const hue = (name) => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 
           if (!shown.length) list.appendChild(emptyState());
           var inTab = jobs.filter(function (j) { return !usHidden(j) && (stateOf(j.id) || 'review') === tab; }).length;
           var hidden = inTab - shown.length;
-          count.textContent = 'Available opportunities';
+          var TAB_NAME = { review: 'to review', shortlist: 'shortlisted', applied: 'applied', skip: 'skipped' };
+          count.textContent = shown.length + (shown.length === 1 ? ' job ' : ' jobs ') + (TAB_NAME[tab] || '') + (hidden > 0 ? ' (filters hide ' + hidden + ')' : '');
           renderDetail();
         }
 
