@@ -11,15 +11,32 @@ const MONTH_RE = new RegExp(`\\b(${MONTH_NAMES})\\.?,?\\s+(20\\d\\d)\\b`, 'i');
 const SEASON_RE = /\b(spring|summer|fall|autumn|winter)\s+(20\d\d)\b/i;
 const START_HINT_RE = /(start(?:ing|s)?|begin(?:ning|s)?|commenc\w*|available)/i;
 
-// Keep junior / entry-level / intern developer roles (full stack, web, game, general software).
-const LEVEL_RE = /\b(junior|jr\.?|entry[- ]level|new[- ]?grad(uate)?s?|graduate|early career|associate|apprentice|trainee|co-?op|intern(ship)?s?|student|work term)\b|\b(developer|engineer|programmer|sde|swe)\s*(i|1)\b/i;
-const DEV_RE = /\b(developer|engineer|programmer|software|full[- ]?stack|front[- ]?end|back[- ]?end|web|game|gameplay|qa|sdet|devops|swe|sde)\b/i;
-const SENIOR_RE = /\b(senior|sr\.?|staff|principal|lead|manager|director|head of|architect|vp)\b/i;
+// Keep junior / entry-level tech roles for a computer science graduate: developer, QA and testing, IT and help desk
+// support, data, DevOps, security, and similar. Internships are allowed but are not the focus.
+const LEVEL_RE = /\b(junior|jr\.?|entry[- ]level|new[- ]?grad(uate)?s?|graduate|early[- ]career|associate|apprentice|trainee|co-?op|intern(ship)?s?|student|work term|level 1|tier 1|l1)\b|\b(developer|engineer|programmer|analyst|specialist|technician|administrator|tester|sde|swe)\s*,?\s*(i|1)\b/i;
+// Titles that are entry-level by nature, even without a level word.
+const ENTRY_TITLE_RE = /\b(help ?desk|service ?desk|desktop support|it support|it technician|it analyst|technical support|tech support|support technician|application support|qa (tester|analyst|engineer|specialist)|quality assurance (tester|analyst|engineer)|software tester|test analyst|game tester|qa tester|sdet|data analyst)\b/i;
+const TECH_RE = /\b(developer|programmer|software|full[- ]?stack|front[- ]?end|back[- ]?end|web|game|gameplay|qa|sdet|devops|swe|sde|help ?desk|service ?desk|support|tester|testing|test|data|systems?|network|security|cyber|cloud|sre|application|database|technology|technical|automation|platform|infrastructure|mobile|ios|android|python|java|react|node|machine learning|ai|computer)\b/i;
+const IT_RE = /\bIT\b/;
+const NOT_TECH_RE = /\b(mechanical|electrical|civil|hardware|manufacturing|industrialization|field quality|sales|account executive|accounting|finance|marketing|recruit\w*|human resources|\bHR\b|legal|nurse|pharmac\w*|warehouse|driver|barista|cashier|retail|art|artist|design intern|producer|high school)\b/i;
+const SENIOR_RE = /\b(senior|sr\.?|staff|principal|lead|manager|director|head of|architect|vp|ii|iii|iv|level [2-9])\b/i;
+const DEGREE_RE = /\b(ph\.?d|doctoral|master'?s|msc)\b/i;
 export function isEarlyCareer(title = '') {
-  return LEVEL_RE.test(title) && DEV_RE.test(title) && !SENIOR_RE.test(title);
+  if (SENIOR_RE.test(title) || DEGREE_RE.test(title) || NOT_TECH_RE.test(title)) return false;
+  if (ENTRY_TITLE_RE.test(title)) return true;
+  return LEVEL_RE.test(title) && (TECH_RE.test(title) || IT_RE.test(title));
 }
 
-// "bc" is the old field name; it now means Alberta (Calgary, Edmonton and so on).
+// Keep jobs in Canada, remote or hybrid, or with no location given. Drops on-site jobs in other countries.
+export function wantedLocation(location = '') {
+  const l = String(location);
+  if (!l.trim()) return true;
+  // "Remote - India" and similar are for people in that country.
+  if (/\b(India|Japan|Singapore|Australia|Germany|France|Spain|Poland|Romania|Ireland|Brazil|Mexico|Philippines|Kingdom|UK|EMEA|APAC|Israel|Taiwan|Argentina|Colombia|Netherlands|Portugal|Italy|Sweden)\b/.test(l) && !/canada/i.test(l)) return false;
+  if (/remote|hybrid|anywhere|work from home|\bcanada\b|, ON\b|, BC\b|, AB\b|, QC\b|, MB\b|, SK\b|, NS\b|, NB\b/i.test(l)) return true;
+  return /\b(Alberta|British Columbia|Ontario|Quebec|Qu\u00e9bec|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Calgary|Edmonton|Vancouver|Toronto|Ottawa|Montreal|Montr\u00e9al|Waterloo|Mississauga|Burnaby|Victoria|Winnipeg|Halifax|Kitchener|Surrey|Kelowna|Longueuil)\b/i.test(l);
+}
+
 export function isBC(location = '') {
   return /\bAB\b/.test(location) || /\b(Alberta|Calgary|Edmonton|Red Deer|Lethbridge|Medicine Hat|Airdrie|Fort McMurray)\b/i.test(location);
 }
@@ -63,12 +80,16 @@ const KEYWORDS = [
   [/\bgames?\b|gameplay|unity|unreal|godot/i, 4],
   [/typescript|react|node\.?js|next\.?js|astro/i, 3],
   [/python|postgres|sql|\bapi\b|socket/i, 2],
-  [/front[- ]?end|back[- ]?end|web developer/i, 2],
-  [/junior|entry[- ]level|new grad/i, 2],
+  [/software|developer|front[- ]?end|back[- ]?end|web developer/i, 2],
+  [/\bqa\b|tester|testing|sdet|quality assurance/i, 1],
+  [/help ?desk|it support|technical support|service desk/i, 1],
+  [/junior|entry[- ]level|new grad|early career/i, 2],
 ];
 
 export function relevanceScore(text = '') {
-  return KEYWORDS.reduce((sum, [re, w]) => sum + (re.test(text) ? w : 0), 0);
+  // Internships are fine but not the focus, so they rank a little lower.
+  const base = /\b(intern(ship)?|co-?op|student)\b/i.test(text.slice(0, 200)) ? -2 : 0;
+  return base + KEYWORDS.reduce((sum, [re, w]) => sum + (re.test(text) ? w : 0), 0);
 }
 
 export function stripHtml(html = '') {

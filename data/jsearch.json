@@ -1,14 +1,39 @@
 {
   "queries": [
-    "junior developer",
-    "junior full stack developer",
     "junior software developer",
+    "junior full stack developer",
+    "junior web developer",
+    "junior game developer",
+    "junior developer",
     "entry level software developer",
     "new grad software engineer",
-    "junior game developer",
+    "software engineer I",
     "associate software developer",
+    "junior QA tester",
+    "QA analyst entry level",
+    "software tester junior",
+    "game tester",
+    "IT support specialist",
+    "help desk technician",
+    "technical support specialist",
+    "junior systems administrator",
+    "junior data analyst",
+    "junior devops engineer",
+    "junior cybersecurity analyst",
     {
-      "query": "junior developer Calgary AB",
+      "query": "junior software developer Calgary AB",
+      "country": "ca"
+    },
+    {
+      "query": "IT support specialist Calgary AB",
+      "country": "ca"
+    },
+    {
+      "query": "QA tester Calgary AB",
+      "country": "ca"
+    },
+    {
+      "query": "help desk technician Calgary AB",
       "country": "ca"
     },
     {
@@ -20,23 +45,19 @@
       "country": "ca"
     },
     {
-      "query": "junior developer Vancouver BC",
+      "query": "IT support specialist Edmonton AB",
       "country": "ca"
     },
     {
-      "query": "junior developer Toronto ON",
+      "query": "QA tester Edmonton AB",
       "country": "ca"
     },
     {
-      "query": "junior game developer Canada",
+      "query": "help desk technician Edmonton AB",
       "country": "ca"
     },
     {
-      "query": "junior developer remote Canada",
-      "country": "ca"
-    },
-    {
-      "query": "junior full stack developer remote",
+      "query": "junior full stack developer Edmonton AB",
       "country": "ca"
     },
     {
@@ -44,19 +65,31 @@
       "country": "ca"
     },
     {
-      "query": "junior developer hybrid Calgary AB",
+      "query": "junior full stack developer remote Canada",
       "country": "ca"
     },
     {
-      "query": "junior game developer remote",
+      "query": "junior QA tester remote Canada",
       "country": "ca"
     },
     {
-      "query": "entry level web developer remote Canada",
+      "query": "IT support specialist remote Canada",
       "country": "ca"
     },
     {
-      "query": "junior developer hybrid Edmonton AB",
+      "query": "junior game developer remote Canada",
+      "country": "ca"
+    },
+    {
+      "query": "junior data analyst remote Canada",
+      "country": "ca"
+    },
+    {
+      "query": "junior software developer Toronto ON",
+      "country": "ca"
+    },
+    {
+      "query": "junior developer Vancouver BC",
       "country": "ca"
     }
   ],
@@ -66,5 +99,5 @@
   "datePosted": "all",
   "pages": 1,
   "everyDays": 3,
-  "pollNow": "2026-12-11b"
+  "pollNow": "2026-12-15a"
 }

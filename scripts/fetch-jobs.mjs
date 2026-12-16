@@ -1,7 +1,7 @@
 // Pulls jobs from public job-board APIs (Greenhouse, Lever, Workable, Workday, SmartRecruiters) and writes data/jobs.json.
 // Only official public job-board endpoints are used (no scraping).
 import { readFile, writeFile } from 'node:fs/promises';
-import { isEarlyCareer, stripHtml, enrich } from './lib/classify.mjs';
+import { isEarlyCareer, wantedLocation, stripHtml, enrich } from './lib/classify.mjs';
 
 const UA = { 'User-Agent': 'coop-finder (personal student project)' };
 
@@ -157,7 +157,7 @@ for (const company of feeds) {
     const jobs = await fetchers[company.feed.type](company.feed.board);
     let kept = 0;
     for (const j of jobs) {
-      if (!isEarlyCareer(j.title)) continue;
+      if (!isEarlyCareer(j.title) || !wantedLocation(j.location)) continue;
       out.push(
         enrich({
           ...j,

@@ -1,6 +1,6 @@
 {
   "name": "Toby",
-  "about": "UBC Computer Science graduate (BSc, June 2026) looking for junior full stack or game development roles. Built a public website on Cloudflare Workers as a full stack intern, plus a real-time collaborative whiteboard with tests and CI. Edit the keyword lists below to change how jobs are ranked.",
+  "about": "UBC Computer Science graduate (BSc, June 2026) looking for any junior computer science role: full stack, web or game development first, but also QA and testing, IT and technical support, data, and DevOps. Built a public website on Cloudflare Workers as a full stack intern, plus a real-time collaborative whiteboard with tests and CI. Edit the keyword lists below to change how jobs are ranked.",
   "skills": {
     "languages": [
       "TypeScript",
@@ -84,6 +84,21 @@
       "label": "Computer vision / ML",
       "weight": 1,
       "pattern": "computer vision|machine learning|yolo|\\bml\\b"
+    },
+    {
+      "label": "QA / testing",
+      "weight": 2,
+      "pattern": "\\bqa\\b|tester|quality assurance|sdet|test automation|testing"
+    },
+    {
+      "label": "IT / support",
+      "weight": 1,
+      "pattern": "help ?desk|it support|technical support|service desk|systems? administrator|desktop support"
+    },
+    {
+      "label": "Data",
+      "weight": 1,
+      "pattern": "data analyst|data engineer|\\bsql\\b|analytics|\\betl\\b"
     }
   ],
   "avoid": [
@@ -97,7 +112,7 @@
     "Full Stack Developer Intern, White Pen Studios (Oct 2026 to present, remote)",
     "Front-End Developer, Defitkit (May to Aug 2025, remote)"
   ],
-  "looking_for": "Junior developer roles, ideally full stack or game development. Open to any junior software role.",
+  "looking_for": "Any junior computer science role, ideally full stack or game development. Open to QA and testing, IT support, data and other tech roles.",
   "fullName": "Toby Nguyen",
   "application": {
     "work_authorization": "",
@@ -153,8 +168,8 @@
     "default": "junior software development, including building features, writing tests and learning from a team"
   },
   "style_example": [
-    "I’m a recent UBC Computer Science graduate applying for the Junior Full Stack Developer role at your company. I’m interested in building web applications across the front end, back end and database.",
+    "Iâ€™m a recent UBC Computer Science graduate applying for the Junior Full Stack Developer role at your company. Iâ€™m interested in building web applications across the front end, back end and database.",
     "In my internship at White Pen Studios I built a public website with Astro and TypeScript on Cloudflare Workers, integrated the Patreon API, and set up CI with 43 unit tests. I also built a real-time collaborative whiteboard with React, Socket.IO and PostgreSQL, with role-based access and 238 tests.",
-    "Thank you for your consideration. I’d appreciate the opportunity to discuss how I can contribute and grow with your team."
+    "Thank you for your consideration. Iâ€™d appreciate the opportunity to discuss how I can contribute and grow with your team."
   ]
 }

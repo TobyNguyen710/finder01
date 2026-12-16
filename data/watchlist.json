@@ -466,5 +466,70 @@
       "board": "palantir"
     },
     "note": "Data software. Many early-career roles."
+  },
+  {
+    "name": "Affirm",
+    "region": "CA",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/affirm",
+    "feed": {
+      "type": "greenhouse",
+      "board": "affirm"
+    },
+    "note": "Fintech. Software Engineer I roles, some remote in Canada."
+  },
+  {
+    "name": "Databricks",
+    "region": "US",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/databricks",
+    "feed": {
+      "type": "greenhouse",
+      "board": "databricks"
+    },
+    "note": "Data company. Has Vancouver roles."
+  },
+  {
+    "name": "Brex",
+    "region": "CA",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/brex",
+    "feed": {
+      "type": "greenhouse",
+      "board": "brex"
+    },
+    "note": "Fintech. Vancouver office."
+  },
+  {
+    "name": "Twilio",
+    "region": "US",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/twilio",
+    "feed": {
+      "type": "greenhouse",
+      "board": "twilio"
+    },
+    "note": "Communications software. Remote-friendly."
+  },
+  {
+    "name": "Airbnb",
+    "region": "CA",
+    "type": "Company",
+    "system": "Greenhouse",
+    "mode": "auto",
+    "url": "https://job-boards.greenhouse.io/airbnb",
+    "feed": {
+      "type": "greenhouse",
+      "board": "airbnb"
+    },
+    "note": "Travel platform. Canada roles."
   }
 ]
