@@ -44,10 +44,15 @@ export function remoteOkForCanada(region = '') {
 export function wantedLocation(location = '') {
   const l = String(location);
   if (!l.trim() || /^\d+ locations?$/i.test(l.trim())) return true;
+  const canada = /\bcanada\b|, ON\b|, BC\b|, AB\b|, QC\b|, MB\b|, SK\b|, NS\b|, NB\b|\b(Alberta|British Columbia|Ontario|Quebec|Qu\u00e9bec|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Calgary|Edmonton|Vancouver|Toronto|Ottawa|Montreal|Montr\u00e9al|Waterloo|Mississauga|Burnaby|Victoria|Winnipeg|Halifax|Kitchener|Surrey|Kelowna|Longueuil)\b/i.test(l);
+  if (canada) return true;
   // "Remote - India" and similar are for people in that country.
-  if (/\b(India|Japan|Singapore|Australia|Germany|France|Spain|Poland|Romania|Ireland|Brazil|Mexico|Philippines|Kingdom|UK|EMEA|APAC|Israel|Taiwan|Argentina|Colombia|Netherlands|Portugal|Italy|Sweden)\b/.test(l) && !/canada/i.test(l)) return false;
-  if (/remote|hybrid|anywhere|work from home|\bcanada\b|, ON\b|, BC\b|, AB\b|, QC\b|, MB\b|, SK\b|, NS\b|, NB\b/i.test(l)) return true;
-  return /\b(Alberta|British Columbia|Ontario|Quebec|Qu\u00e9bec|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Calgary|Edmonton|Vancouver|Toronto|Ottawa|Montreal|Montr\u00e9al|Waterloo|Mississauga|Burnaby|Victoria|Winnipeg|Halifax|Kitchener|Surrey|Kelowna|Longueuil)\b/i.test(l);
+  if (/\b(India|Japan|Singapore|Australia|Germany|France|Spain|Poland|Romania|Ireland|Brazil|Mexico|Philippines|Kingdom|UK|EMEA|APAC|Israel|Taiwan|Argentina|Colombia|Netherlands|Portugal|Italy|Sweden)\b/.test(l)) return false;
+  // On-site or hybrid in a named US place cannot be done from Canada.
+  const us = /\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b/.test(l) ||
+    /\b(California|New York|Washington|Texas|Seattle|San Francisco|San Mateo|Mountain View|Austin|Boston|Chicago|Los Angeles|Bellevue|Irvine|Cary)\b/i.test(l);
+  if (us && !/remote/i.test(l)) return false;
+  return /remote|hybrid|anywhere|work from home/i.test(l);
 }
 
 export function isBC(location = '') {

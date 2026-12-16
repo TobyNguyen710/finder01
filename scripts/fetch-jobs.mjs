@@ -518,6 +518,13 @@ out.sort((a, b) => a.id.localeCompare(b.id));
   out.length = 0;
   out.push(...kept);
 }
+// Internships are fine but not the focus: keep only the best 8 (highest score first, so Canadian developer ones win).
+{
+  const isIntern = (j) => /\b(intern(ship)?s?|co-?op|student)\b/i.test(j.title);
+  const interns = out.filter(isIntern).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const drop = new Set(interns.slice(8).map((j) => j.id));
+  if (drop.size) { const kept = out.filter((j) => !drop.has(j.id)); out.length = 0; out.push(...kept); console.log(`Internships: kept 8, dropped ${drop.size}`); }
+}
 // Permanent job numbers (data/jobnums.json): each job id gets a short number (#1001, #1002, ...) the first time it appears.
 // Numbers are never reused and never cleaned up, so a number always points to the same posting id.
 {
